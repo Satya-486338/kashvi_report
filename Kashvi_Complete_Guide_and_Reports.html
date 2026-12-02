@@ -131,6 +131,7 @@ td.calc{background:#f8fafc;font-weight:700;color:#334155;white-space:nowrap;text
   <a href="#learn" data-view="learn">Videos &amp; resources</a>
   <a href="#guide" data-view="guide">Parent guide</a>
   <a href="#data" data-view="data">Save &amp; print</a>
+  <a class="ext" href="https://github.com/Satya-486338/kashvi_report/edit/main/Kashvi_Complete_Guide_and_Reports.html" target="_blank" rel="noopener">Edit HTML on GitHub</a>
  </nav>
  <span id="status"></span>
 </header>
@@ -578,6 +579,7 @@ function guideHTML(){
 /* ---------- data ---------- */
 function dataHTML(){
  return `<section class="card"><h2>Save, back up and print</h2><div class="sub">Entries save automatically in this browser on this device. Use a backup to move data to another phone or computer, or to send it to the trainer.</div></section>
+ ${card('Edit the HTML on GitHub',`<div class="row"><a class="btn pri" href="https://github.com/Satya-486338/kashvi_report/edit/main/Kashvi_Complete_Guide_and_Reports.html" target="_blank" rel="noopener">✎ Edit HTML file on GitHub ↗</a></div><p class="hint">Sign in to GitHub, change the HTML, then use GitHub’s Commit changes button. This edits the actual HTML file in the repository.</p>`)}
  ${card('Back up and share (no installation needed)',`<div class="row"><button class="btn pri" data-act="export">⬇ Download backup file (.json)</button><button class="btn" data-act="savehtml">⬇ Save this file with all entries (.html)</button>
   <label class="btn">⬆ Restore from backup<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
   <p class="hint">The .html copy opens on any device with all entries inside. Share it with the trainer by WhatsApp or email, and ask them to send back their saved copy. The newest saved copy is used when you open it.</p>`)}
@@ -675,12 +677,15 @@ function printWeek(n){
 }
 window.addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>d.open=true);autoGrow(document.body)});
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-function saveHtml(){
+function buildSavedHtml(){
  state.savedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(state));
  const c=document.documentElement.cloneNode(true);
  c.querySelector('#main').innerHTML='';c.querySelector('#printArea').innerHTML='';c.querySelector('#status').textContent='';c.querySelector('body').className='';
  c.querySelector('#seed').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
- download(`Kashvi_Guide_and_Reports_${todayStr()}.html`,'<!doctype html>\n'+c.outerHTML,'text/html');
+ return '<!doctype html>\n'+c.outerHTML;
+}
+function saveHtml(){
+ download(`Kashvi_Guide_and_Reports_${todayStr()}.html`,buildSavedHtml(),'text/html');
 }
 function importFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(s.v!==2)throw 0;if(!confirm('Replace all entries in this browser with the backup from '+(s.savedAt?new Date(s.savedAt).toLocaleString():'unknown date')+'?'))return;state=s;save();location.hash='#home';render();flash('✓ Backup restored')}catch(e){alert('This file is not a valid Kashvi backup.')}};r.readAsText(f)}
 
