@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kashvi: Guide, Daily and Weekly Reports</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#dbe3ee;--navy:#10213f;--blue:#2563eb;--blue-l:#dbeafe;--green:#15803d;--green-l:#dcfce7;--purple:#7c3aed;--purple-l:#ede9fe;--amber:#b45309;--amber-l:#fef3c7;--red:#b91c1c;--red-l:#fee2e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--blue)}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 14px;flex-wrap:wrap;box-shadow:0 2px 10px #0003}
+header.top .brand{font-weight:800;font-size:16px;margin-right:auto;white-space:nowrap}
+header.top .brand small{display:block;font-weight:500;font-size:11px;color:#cbd5e1}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs a{color:#e2e8f0;text-decoration:none;padding:7px 11px;border-radius:8px;font-weight:600;font-size:14px}
+nav.tabs a.on,nav.tabs a:hover{background:#ffffff1f;color:#fff}
+#status{font-size:12px;color:#93c5fd;min-width:80px;text-align:right}
+#main{max-width:1280px;margin:0 auto;padding:14px}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start}
+.side{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.side a{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:14px}
+.side a:hover{background:#f1f5f9}.side a.sel{background:var(--blue);color:#fff}
+.side details{margin:2px 0}.side summary{cursor:pointer;padding:6px 8px;border-radius:7px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px}
+.side summary:hover{background:#f1f5f9}.side details a{padding-left:24px}
+.mhead{margin:12px 4px 2px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--purple)}
+.mfocus{margin:0 4px 6px;font-size:12px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid #94a3b8;flex:none;background:#fff}
+.dot.partial{border-color:var(--amber);background:var(--amber-l)}.dot.done{border-color:var(--green);background:var(--green)}
+.side a.sel .dot{border-color:#fff}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 11px;font-weight:650;cursor:pointer;font-size:14px;font-family:inherit}
+.btn:hover{border-color:#94a3b8}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.ok{background:var(--green);border-color:var(--green);color:#fff}.btn.warn{background:var(--red-l);border-color:#fecaca;color:var(--red)}
+.btn.sm{padding:4px 8px;font-size:13px}.btn.block{width:100%;margin:3px 0;text-align:left}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:20px}.card h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pagehead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.pagehead .sub{color:var(--muted);font-size:14px}
+.badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.b-trainer{background:var(--blue-l);color:#1e40af}.b-parent{background:var(--green-l);color:#166534}.b-both{background:var(--purple-l);color:#5b21b6}.b-auto{background:#f1f5f9;color:#475569}
+section.part{border-left:5px solid var(--line)}
+section.part.trainer{border-left-color:var(--blue)}section.part.parent{border-left-color:var(--green)}section.part.both{border-left-color:var(--purple)}section.part.auto{border-left-color:#94a3b8}
+details.partwrap>summary{cursor:pointer;list-style:none;font-weight:800;font-size:17px;padding:10px 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.partwrap>summary::-webkit-details-marker{display:none}
+details.partwrap>summary::before{content:"▸";color:var(--muted)}details.partwrap[open]>summary::before{content:"▾"}
+.prog{flex:1;min-width:120px;max-width:260px;height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);width:0}
+.progtxt{font-size:12px;color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:650;color:#334155}
+.fld.wide{grid-column:1/-1}.fld.half{grid-column:span 2}
+input,select,textarea{font:inherit;font-size:14px;color:var(--ink);border:1px solid #cbd5e1;border-radius:7px;padding:6px 8px;background:#fff;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;border-color:#60a5fa}
+input[type=checkbox]{width:18px;height:18px;padding:0}
+textarea{resize:vertical;min-height:38px}
+input:not([type=checkbox]):not(:placeholder-shown),select.filled,textarea:not(:placeholder-shown){background:#f8fafc}
+.tw{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px;vertical-align:top;text-align:left}
+thead th{background:#f1f5f9;font-size:12px;font-weight:750;color:#334155}
+tbody th{background:#fafcff;font-weight:650;font-size:13px;min-width:130px}
+td input,td select,td textarea{border-color:#e2e8f0}
+td.calc{background:#f8fafc;font-weight:700;color:#334155;white-space:nowrap;text-align:center}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.tip{background:var(--amber-l);border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.tip ul{margin:4px 0 0 18px;padding:0}
+.focus{background:var(--purple-l);border:1px solid #ddd6fe;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.focus ul{margin:4px 0 0 18px;padding:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:24px}.kpi span{font-size:12px;color:var(--muted);font-weight:650}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:650;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.vcard .thumb{position:relative;display:block;aspect-ratio:16/9;background:#0f172a linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;text-decoration:none}
+.vcard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .thumb .play{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;text-shadow:0 2px 10px #000a}
+.vcard .thumb .lang{position:absolute;top:8px;left:8px;background:#000a;padding:2px 7px;border-radius:6px;font-size:12px}
+.vcard .body{padding:10px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.vcard .t{font-weight:750;font-size:14px;line-height:1.3}.vcard .t a{color:var(--ink);text-decoration:none}.vcard .t a:hover{color:var(--blue)}
+.vcard .src{font-size:12px;color:var(--muted)}
+.vcard .use{font-size:13px;background:#f8fafc;border-radius:7px;padding:5px 8px}
+.vcard .checks{display:flex;gap:12px;font-size:13px;margin-top:auto;padding-top:4px}
+.vcard .checks label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.vcard.watched{border-color:#86efac}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ritem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block}
+.ritem:hover{border-color:var(--blue);box-shadow:0 3px 12px #2563eb1a}
+.ritem b{color:var(--blue)}.ritem small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.ritem p{margin:4px 0 0;font-size:13px}
+.ext::after{content:" ↗";font-size:.85em}
+.guide{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:start}
+.guide .toc a{font-size:13px;padding:4px 8px}
+.guide-body{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,40px)}
+.guide-body h1{font-size:24px;color:var(--navy);border-bottom:3px solid var(--blue-l);padding-bottom:6px;margin-top:30px}
+.guide-body h2{font-size:20px;color:var(--navy);border-bottom:2px solid #eef2f7;padding-bottom:5px;margin-top:28px;scroll-margin-top:70px}
+.guide-body h3{font-size:16px;color:#1e293b;scroll-margin-top:70px}
+.guide-body blockquote{margin:10px 0;padding:10px 14px;background:#f8fafc;border-left:4px solid var(--blue);border-radius:0 8px 8px 0}
+.guide-body table{margin:10px 0}.guide-body th{background:#f1f5f9}
+.guide-body hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.chart{width:100%;height:auto}
+.emptymsg{color:var(--muted);text-align:center;padding:30px}
+.dayhead{cursor:pointer;color:var(--blue);text-decoration:underline}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:6px 0 6px 34px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+#printArea{display:none}
+@media(max-width:900px){.layout,.guide{grid-template-columns:1fr}.side{position:static;max-height:none}.fld.half{grid-column:auto}}
+@media print{
+ header.top,.side,.noprint,.chips{display:none!important}
+ body{background:#fff;font-size:12px}#main{padding:0;max-width:none}
+ .layout{display:block}.card{border:1px solid #ccc;break-inside:avoid-page;padding:8px 10px;margin-bottom:8px}
+ input,select,textarea{border:0;border-bottom:1px solid #999;border-radius:0;background:transparent!important;padding:2px;-webkit-appearance:none;appearance:none}
+ textarea{resize:none;overflow:hidden}
+ body.printing #main{display:none}body.printing #printArea{display:block}
+ .pbreak{break-before:page}
+ a.ext::after{content:""}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">Kashvi Tiwari: Therapy Guide &amp; Reports<small>Daily and weekly reports for trainers and parents</small></div>
+ <nav class="tabs" id="nav">
+  <a href="#home" data-view="home">Home</a>
+  <a href="#reports" data-view="reports">Daily &amp; weekly reports</a>
+  <a href="#setup" data-view="setup">Goals &amp; team</a>
+  <a href="#plan" data-view="plan">✎ Edit plan</a>
+  <a href="#learn" data-view="learn">Videos &amp; resources</a>
+  <a href="#guide" data-view="guide">Parent guide</a>
+  <a href="#data" data-view="data">Save &amp; print</a>
+ </nav>
+ <span id="status"></span>
+</header>
+<main id="main"></main>
+<div id="printArea"></div>
+<script id="seed" type="application/json">null</script>
+<script>
+"use strict";
+const GUIDE = "<h1 id=\"kashvi-tiwari-complete-parent-guide-and-therapy-report\">Kashvi Tiwari: Complete Parent Guide and Therapy Report<\/h1>\n<blockquote>\n<p>A practical 6-month plan for communication, play, behaviour and daily living, with daily and weekly reports for trainers and parents.<\/p>\n<p><strong>Guide period:<\/strong> December 2026 to May 2027. Clinical reassessment is planned for around May 2027.<\/p>\n<p><strong>Based on:<\/strong> the multidisciplinary child development report (28 November 2026), the pediatric neurology consultation (28 November 2026), the developmental history from Kashvi's parents, WHO caregiver-training materials, Government of India resources, hospital guidance and peer-reviewed research.<\/p>\n<p><strong>Important:<\/strong> Autism is not an illness to be cured or \"recovered from\". The aim is to help Kashvi communicate, take part, learn, stay regulated and become more independent, while respecting her comfort and individuality. Progress is fastest when every adult does the same thing, every day, inside normal routines, but no timetable can guarantee a particular outcome.<\/p>\n<p>This is educational support, not a prescription. Goals, therapy intensity and medicines must be decided by Kashvi's treating clinicians.<\/p>\n<\/blockquote>\n<hr />\n<h2 id=\"contents\">Contents<\/h2>\n<p><strong>Part 1: Guide<\/strong><\/p>\n<ol type=\"1\">\n<li>How to use this file<\/li>\n<li>Kashvi's profile<\/li>\n<li>Medical and assessment actions<\/li>\n<li>Parent–trainer alignment<\/li>\n<li>Goals and the 6-month plan<\/li>\n<li>Daily routine and activities<\/li>\n<li>Communication, name response and joint attention<\/li>\n<li>Behaviour and hyperactivity<\/li>\n<li>Sensory support, sleep, feeding and screens<\/li>\n<\/ol>\n<p><strong>Part 2: Reports to fill in<\/strong><\/p>\n<ol start=\"10\" type=\"1\">\n<li>Codes used in every report<\/li>\n<li>Daily report<\/li>\n<li>Weekly report<\/li>\n<li>Behaviour (ABC) log<\/li>\n<li>Monthly review<\/li>\n<\/ol>\n<p><strong>Part 3: Reference<\/strong><\/p>\n<ol start=\"15\" type=\"1\">\n<li>Urgent help<\/li>\n<li>Trusted resources<\/li>\n<li>Sources and limits<\/li>\n<\/ol>\n<hr />\n<h1 id=\"part-1-guide\">Part 1: Guide<\/h1>\n<h2 id=\"1-how-to-use-this-file\">1. How to use this file<\/h2>\n<p><strong>Who fills in what<\/strong><\/p>\n<ul>\n<li><strong>Trainer / therapist:<\/strong> Daily report Part A (session record), at the end of every session.<\/li>\n<li><strong>Parent:<\/strong> Daily report Part B (home record), every evening, about 5 minutes.<\/li>\n<li><strong>Trainer and parent together:<\/strong> Weekly report, at the last session of the week, 10–15 minutes.<\/li>\n<li><strong>Lead clinician and parent:<\/strong> Monthly review, once a month. Change only 1–2 goals at a time.<\/li>\n<\/ul>\n<p><strong>Practical steps<\/strong><\/p>\n<ol type=\"1\">\n<li>Keep this master file unchanged. Each week, copy the Daily report (once per day) and the Weekly report into a new file, for example <code>Week_01_2026-12-07.md<\/code>.<\/li>\n<li>You can print it or export it: <code>pandoc Kashvi_Complete_Guide_and_Therapy_Report.md -o Kashvi_Guide.docx<\/code>, or use a Markdown-to-PDF extension.<\/li>\n<li>Write only what you actually saw. If you didn't check something, write \"not checked\", don't guess.<\/li>\n<li>Count what Kashvi does on her own (independent) separately from what she does with help (prompted).<\/li>\n<li>Record one 2-minute video a week for clinical review only. Never post Kashvi's videos publicly.<\/li>\n<\/ol>\n<p><strong>What counts as progress:<\/strong> a change in useful behaviour across people and places, not only performance in therapy. For example: Kashvi turns when her name is called in the kitchen and in the park; she points or hands over a picture to ask for water without help; she takes two turns with a parent; she follows \"give me the cup\" without a gesture.<\/p>\n<hr />\n<h2 id=\"2-kashvis-profile\">2. Kashvi's profile<\/h2>\n<h3 id=\"21-snapshot\">2.1 Snapshot<\/h3>\n<table>\n<thead>\n<tr>\n<th>Field<\/th>\n<th>Detail<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Name<\/td>\n<td>Kashvi Tiwari<\/td>\n<\/tr>\n<tr>\n<td>Date of birth<\/td>\n<td>19 March 2024<\/td>\n<\/tr>\n<tr>\n<td>Age at assessment<\/td>\n<td>2 years 8 months (32 months), on 28/11/2026<\/td>\n<\/tr>\n<tr>\n<td>Birth<\/td>\n<td>Full-term, LSCS, 3.2 kg, cried immediately, no adverse perinatal event<\/td>\n<\/tr>\n<tr>\n<td>Motor milestones<\/td>\n<td>Sat at 7–8 months; walked at about 11–12 months<\/td>\n<\/tr>\n<tr>\n<td>Seizures<\/td>\n<td>None reported<\/td>\n<\/tr>\n<tr>\n<td>Presenting concerns<\/td>\n<td>Delayed speech, limited understanding, limited eye contact, hyperactivity<\/td>\n<\/tr>\n<tr>\n<td>Observation in assessment<\/td>\n<td>Formed rapport readily; attention could be gained but not sustained<\/td>\n<\/tr>\n<tr>\n<td>ISAA<\/td>\n<td>Total 100, labelled \"Mild Autistic\"<\/td>\n<\/tr>\n<tr>\n<td>CBCL<\/td>\n<td>Raw score 64: social withdrawal, communication delay, inattention, aggression<\/td>\n<\/tr>\n<tr>\n<td>DASII<\/td>\n<td>Motor age 30.6 months, mental age 27.1 months; Motor DQ 96.88, Mental DQ 87.38, overall DQ 90.63<\/td>\n<\/tr>\n<tr>\n<td>Impression<\/td>\n<td>Autism Spectrum Disorder Level I with hyperactivity<\/td>\n<\/tr>\n<tr>\n<td>Recommended<\/td>\n<td>Parent counselling, structured behaviour modification, special education, sensory integration (after OT assessment), ADL training, speech therapy, multidisciplinary care, reassessment after 6 months<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>How to read the scores<\/strong><\/p>\n<ul>\n<li>A score is one snapshot. It shouldn't be used on its own to predict speech, schooling or independence.<\/li>\n<li>\"Mild\" doesn't mean the family should wait. Functional communication and social participation are priority needs now.<\/li>\n<li>ISAA may support Indian disability-certificate processes, but treatment planning should rely on Kashvi's real-life needs and repeated measurement.<\/li>\n<\/ul>\n<h3 id=\"22-strengths-and-needs\">2.2 Strengths and needs<\/h3>\n<p><strong>Strengths to build on:<\/strong> walks, eats independently, solves puzzles, uses shape sorters, recites the alphabet, reported pretend play, follows another person's point, finds a ringing phone, brings toys to show parents, forms rapport easily.<\/p>\n<p><strong>Needs support with:<\/strong> functional speech, response to name, imitation, shared attention, back-and-forth play, understanding spoken directions, playing with other children, sustained attention, and managing aggression and hyperactivity.<\/p>\n<p><strong>Communication:<\/strong> 1–5 meaningful words, says \"Mumma\", no sentences, very limited verbal requesting. She can recite learned sequences like the alphabet but doesn't yet use language for conversation. She usually follows simple instructions only with gestures.<\/p>\n<p><strong>Social communication and play:<\/strong> sometimes makes eye contact, but usually doesn't look at a parent's face while requesting or pointing. She points to interesting things and follows a parent's point, which is an important strength. Imitation and enjoyment of interactive games (peekaboo, tickling) were reported as absent, and she mostly plays alone.<\/p>\n<p><strong>Hearing:<\/strong> she responds quickly to \"chocolate\", TV and a ringing phone but rarely to her name. This may reflect attention or social response, but an objective hearing test (BERA) is still essential.<\/p>\n<p><strong>Motivators reported so far:<\/strong> chocolate, TV/cartoon sounds, mobile phone. The trainer should add non-food, non-screen motivators in week 1.<\/p>\n<h3 id=\"23-points-to-verify-in-week-1\">2.3 Points to verify in week 1<\/h3>\n<p>The source documents don't fully agree on these. The trainer should observe each one and record a fresh baseline.<\/p>\n<table>\n<thead>\n<tr>\n<th>Point<\/th>\n<th>What the documents say<\/th>\n<th>Baseline seen by trainer (date)<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Following commands<\/td>\n<td>Parent: \"mostly with gestures\". Doctor: \"does not follow commands\". Report: \"responses to commands were observed\".<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Pointing<\/td>\n<td>Parent: points but doesn't look at parent. Doctor: \"indirect pointing\" (handwriting partly unclear).<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Pretend play<\/td>\n<td>Reported earlier, but \"pretend-feeds doll\" is still unanswered.<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Spontaneous words<\/td>\n<td>Parent: 1–5 words. Doctor: \"a few scripted words occasionally\". List the exact words used without prompting.<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Nine unanswered questions (trainer and parent answer together)<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>Skill<\/th>\n<th>Yes / Sometimes / No<\/th>\n<th>Observed by and date<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Waves bye-bye<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Claps on request<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Brings an item on spoken request, without a gesture<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Pretend-feeds a doll or pretend-cooks<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Repeats, arranges or spins objects (Frequently / Sometimes / Never)<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Sensitive to loud sounds<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Responds when an unfamiliar person calls her<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Takes turns with a ball<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Uses gestures to request (reach, point, pull hand)<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h3 id=\"24-care-team-contacts\">2.4 Care team contacts<\/h3>\n<table>\n<thead>\n<tr>\n<th>Role<\/th>\n<th>Name<\/th>\n<th>Phone<\/th>\n<th>Session days and time<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Lead clinician / coordinator<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Pediatric neurologist<\/td>\n<td>Prof. Dr. Pawan Kumar Ghanghoriya, Chaitanya Pediatric Neurology &amp; Child Development Centre, Jabalpur<\/td>\n<td>0761-4055419 / 74009 37810<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Speech-language pathologist<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Behaviour therapist / clinical psychologist<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Occupational therapist<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Special educator<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Audiologist / ENT<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<hr />\n<h2 id=\"3-medical-and-assessment-actions\">3. Medical and assessment actions<\/h2>\n<p>Complete these in the first 2–4 weeks where possible.<\/p>\n<table>\n<thead>\n<tr>\n<th>Action<\/th>\n<th>Who<\/th>\n<th>What to ask for<\/th>\n<th>Status<\/th>\n<th>Date / result<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Hearing test<\/td>\n<td>Pediatric audiologist / ENT<\/td>\n<td>BERA/ABR as recommended; tympanometry/OAE if appropriate; written interpretation<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Thyroid test (T3, T4, TSH)<\/td>\n<td>Pediatric neurologist<\/td>\n<td>Results and follow-up<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Confirm medicines<\/td>\n<td>Prescribing clinic / pharmacist<\/td>\n<td>Exact syrup names, doses and duration (the prescription isn't fully legible)<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Developmental review<\/td>\n<td>Developmental pediatrician / pediatric neurologist<\/td>\n<td>Diagnoses, sleep, feeding, constipation, safety, seizures, medicines, hyperactivity, reassessment tools<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Speech-language assessment<\/td>\n<td>RCI-recognised speech-language pathologist<\/td>\n<td>Receptive and expressive language, gestures, imitation, play, AAC/picture support<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Occupational-therapy assessment<\/td>\n<td>Qualified occupational therapist<\/td>\n<td>Sensory processing, fine motor, play, self-care, regulation; goals tied to daily function<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Behaviour plan and parent coaching<\/td>\n<td>Clinical psychologist / trained behaviour professional<\/td>\n<td>Functional behaviour assessment; positive, non-punitive plan; caregiver coaching<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Special education<\/td>\n<td>RCI-registered special educator<\/td>\n<td>Play-based early learning, imitation, classroom readiness<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Government support<\/td>\n<td>Anganwadi/ASHA, district hospital or CMHO<\/td>\n<td>Rashtriya Bal Swasthya Karyakram (RBSK) and the District Early Intervention Centre (DEIC)<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Reassessment (ISAA, CBCL, DQ)<\/td>\n<td>Assessment team<\/td>\n<td>Around May 2027; compare real-life change, not only scores<\/td>\n<td>☐ Pending ☐ Done<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Medicine safety:<\/strong> don't give any medicine based on a transcription of the prescription. Confirm names and doses with the clinic or pharmacist. Tell the trainer the start date of any medicine so changes in behaviour or sleep can be interpreted.<\/p>\n<p><strong>Bring to every appointment<\/strong><\/p>\n<ul>\n<li>This file, the original report and the latest weekly reports.<\/li>\n<li>A list of words and gestures Kashvi uses spontaneously, not only when prompted.<\/li>\n<li>Two short videos: ordinary play and a difficult routine.<\/li>\n<li>The sleep and behaviour record for the past week.<\/li>\n<li>Your top three priorities, for example asking for help, responding to her name, taking turns.<\/li>\n<\/ul>\n<p><strong>Avoid fragmented therapy:<\/strong> choose one lead clinician to combine goals. A good plan has 3–5 targets, each with a baseline, a teaching method, a home routine and a review date. More therapy hours aren't automatically better if Kashvi is distressed or the goals conflict.<\/p>\n<hr />\n<h2 id=\"4-parenttrainer-alignment\">4. Parent–trainer alignment<\/h2>\n<h3 id=\"41-first-meeting-with-the-trainer-30-minutes\">4.1 First meeting with the trainer (30 minutes)<\/h3>\n<ul class=\"task-list\">\n<li><label><input type=\"checkbox\" />Agree on one lead clinician who combines goals from speech, behaviour, OT and special education.<\/label><\/li>\n<li><label><input type=\"checkbox\" />Agree on 3–5 written goals (Section 5.2), each with a baseline and review date.<\/label><\/li>\n<li><label><input type=\"checkbox\" />Ask the trainer to demonstrate each home strategy, watch you practise, and correct you.<\/label><\/li>\n<li><label><input type=\"checkbox\" />Agree on the exact cue words for each goal (for example \"give cup\", not \"can you give me that cup?\").<\/label><\/li>\n<li><label><input type=\"checkbox\" />Agree on one communication method all adults will use (words plus gesture, sign or picture cards), chosen with the speech-language pathologist.<\/label><\/li>\n<li><label><input type=\"checkbox\" />Agree on the reward list and keep these items for practice times.<\/label><\/li>\n<li><label><input type=\"checkbox\" />Agree on a behaviour plan: before, during and after an episode (Section 8).<\/label><\/li>\n<li><label><input type=\"checkbox\" />Share medicine and health information.<\/label><\/li>\n<li><label><input type=\"checkbox\" />Ask about credentials. For rehabilitation professionals in India, check Rehabilitation Council of India (RCI) recognition where applicable.<\/label><\/li>\n<\/ul>\n<h3 id=\"42-at-every-session\">4.2 At every session<\/h3>\n<ol type=\"1\">\n<li>Bring Kashvi rested, fed and having used the toilet. Tell the trainer about poor sleep, illness, constipation or a new medicine before starting.<\/li>\n<li>Sit in or watch whenever allowed. Seeing the technique is worth more than reading about it.<\/li>\n<li>Use the last 5 minutes as a hand-over. Ask:\n<ul>\n<li>What did she do on her own today?<\/li>\n<li>Show me the one strategy to practise today, and the exact words and reward.<\/li>\n<li>What should I stop doing?<\/li>\n<\/ul><\/li>\n<li>Check that Daily report Part A is filled in before leaving.<\/li>\n<\/ol>\n<p><strong>Questions to ask the therapy team periodically<\/strong><\/p>\n<ul>\n<li>What is Kashvi's baseline for this goal, how will you measure progress, and when will you change the plan?<\/li>\n<li>How will the skill carry over to home, relatives, the park and preschool?<\/li>\n<li>What is the plan if she becomes distressed or refuses?<\/li>\n<li>Is this recommendation based on Kashvi's observed needs, or is it standard for every child?<\/li>\n<li>Which goals can be combined to reduce the load on her?<\/li>\n<li>What evidence supports any recommended medicine, supplement, device or intensive programme?<\/li>\n<\/ul>\n<h3 id=\"43-at-home-every-day\">4.3 At home every day<\/h3>\n<ul>\n<li>Practise in short 3–5 minute moments inside meals, play, bath, dressing and outdoor time, for 45–60 minutes in total across the day. Don't force one long \"therapy block\".<\/li>\n<li>Use the same words, prompts and rewards as the trainer. When different adults use different methods, progress slows.<\/li>\n<li>Once a skill works with one parent, practise it with the other parent and a familiar relative, then in another room or place.<\/li>\n<li>Fill in Daily report Part B every evening.<\/li>\n<\/ul>\n<p><strong>The 5-step teaching pattern (use every time)<\/strong><\/p>\n<ol type=\"1\">\n<li>Arrange a reason to communicate or take part (a toy in view but out of reach, a closed bubbles bottle).<\/li>\n<li>Give a short cue once.<\/li>\n<li>Wait 2–5 seconds. This is the step parents most often skip.<\/li>\n<li>Give the least help needed. Don't repeat the cue many times.<\/li>\n<li>Immediately give the natural reward and warm praise.<\/li>\n<\/ol>\n<p><strong>Don't require eye contact.<\/strong> Look for engagement through body direction, gesture, action, sound or shared activity. Invite brief face-checking by holding an interesting object near your face. Never hold her face, and never withhold food, water or comfort until she looks or speaks.<\/p>\n<h3 id=\"44-what-helps-progress-most\">4.4 What helps progress most<\/h3>\n<ul>\n<li>Daily practice of the trainer's exact strategy at home. Skills need many repetitions outside the therapy room.<\/li>\n<li>Practising with more than one person and in more than one place.<\/li>\n<li>Protected sleep, with a fixed bedtime and wake time and no screens before bed. Poor sleep worsens attention, hyperactivity and aggression.<\/li>\n<li>Swapping some screen time for short people games.<\/li>\n<li>A weekly 2-minute video so the trainer can correct technique.<\/li>\n<li>Honest reporting of setbacks, so the plan can be adjusted.<\/li>\n<li>Finishing the hearing and thyroid tests early.<\/li>\n<\/ul>\n<h3 id=\"45-avoid\">4.5 Avoid<\/h3>\n<ul>\n<li>Calling her name repeatedly, constant testing, or demanding \"look at me\".<\/li>\n<li>Punishment, shouting, or taking away her communication cards as a consequence.<\/li>\n<li>Starting supplements, melatonin, special diets or \"sensory\" products without medical advice.<\/li>\n<li>Anyone promising a cure or recovery by a date, detox, chelation without a diagnosed reason, stem-cell treatment, secret supplements, painful or aversive methods, forced eye contact, or large prepaid packages without measurable goals.<\/li>\n<li>Switching trainers or methods often without a review.<\/li>\n<\/ul>\n<h3 id=\"46-signs-the-therapy-is-good\">4.6 Signs the therapy is good<\/h3>\n<ul>\n<li>Kashvi is mostly comfortable and willing, and her distress is addressed.<\/li>\n<li>Parents are coached, not blamed.<\/li>\n<li>Goals are functional, measurable and coordinated across therapists.<\/li>\n<li>Progress data and the criteria for changing the plan are shared openly.<\/li>\n<li>Communication support, including pictures or signs, starts immediately.<\/li>\n<\/ul>\n<hr />\n<h2 id=\"5-goals-and-the-6-month-plan\">5. Goals and the 6-month plan<\/h2>\n<h3 id=\"51-six-month-direction\">5.1 Six-month direction<\/h3>\n<p>These are planning targets to agree with Kashvi's clinicians, not promises.<\/p>\n<table>\n<thead>\n<tr>\n<th>Area<\/th>\n<th>Starting point<\/th>\n<th>6-month direction<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Functional communication<\/td>\n<td>1–5 words; limited requesting<\/td>\n<td>Reliably uses words, gestures or pictures to request, refuse, ask for help and share interest<\/td>\n<\/tr>\n<tr>\n<td>Understanding<\/td>\n<td>Mostly follows with gestures<\/td>\n<td>Follows several familiar one-step directions with less prompting, in two settings<\/td>\n<\/tr>\n<tr>\n<td>Joint attention<\/td>\n<td>Points and follows a point; little face-checking<\/td>\n<td>More showing, giving, pointing and brief face-checking during enjoyable activities<\/td>\n<\/tr>\n<tr>\n<td>Imitation<\/td>\n<td>Reported absent<\/td>\n<td>Copies several actions with objects, body movements or sounds during play<\/td>\n<\/tr>\n<tr>\n<td>Back-and-forth play<\/td>\n<td>Limited<\/td>\n<td>Takes 3–5 turns in at least two games, with support<\/td>\n<\/tr>\n<tr>\n<td>Name response<\/td>\n<td>Rare / inconsistent<\/td>\n<td>Turns more consistently in quiet settings, then across settings<\/td>\n<\/tr>\n<tr>\n<td>Behaviour / regulation<\/td>\n<td>Hyperactivity, aggression, short attention<\/td>\n<td>Triggers known and prevented; fewer or shorter unsafe episodes<\/td>\n<\/tr>\n<tr>\n<td>Daily living<\/td>\n<td>Eats independently<\/td>\n<td>Takes part in dressing, handwashing, clean-up and toileting readiness<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h3 id=\"52-agreed-goal-sheet-fill-in-once-update-monthly\">5.2 Agreed goal sheet (fill in once, update monthly)<\/h3>\n<p><strong>Goal formula:<\/strong> When [routine/cue], Kashvi will [observable response] in X of Y opportunities across two people or settings for two weeks in a row.<\/p>\n<p><strong>Example:<\/strong> During snack, when a favourite food is visible but out of reach, Kashvi will request it on her own using a word, point, sign or picture in 4 of 5 opportunities with either parent for two weeks in a row.<\/p>\n<table>\n<thead>\n<tr>\n<th>#<\/th>\n<th>Area<\/th>\n<th>Goal (using the formula)<\/th>\n<th>Exact cue words<\/th>\n<th>Accepted response<\/th>\n<th>Reward<\/th>\n<th>Baseline (date)<\/th>\n<th>Review date<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>1<\/td>\n<td>Functional communication<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>2<\/td>\n<td>Response to name<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>3<\/td>\n<td>Imitation / turn-taking<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>4<\/td>\n<td>One-step directions<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>5<\/td>\n<td>Behaviour or daily living<\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h3 id=\"53-month-by-month-plan\">5.3 Month-by-month plan<\/h3>\n<p><strong>Month 1 (Dec 2026): Connect, assess and set up communication<\/strong><\/p>\n<ul>\n<li>Focus: finish hearing and medical reviews, find motivators, learn to join Kashvi's play, establish one easy request and one turn-taking game.<\/li>\n<li>Activities: follow her lead for 5 minutes twice a day (copy her actions, then pause); offer two visible choices and accept a point, reach, picture or word; do the name game (Section 7.2); start the ABC behaviour log; set up picture routines for waking, meals, play and bedtime.<\/li>\n<li>Measures: at least 20 spontaneous requests a week by any clear method; name-response baseline from 10 natural chances; one trigger and one prevention strategy identified.<\/li>\n<\/ul>\n<p><strong>Month 2 (Jan 2027): Imitation and shared enjoyment<\/strong><\/p>\n<ul>\n<li>Focus: back-and-forth play, imitation and simple understanding, while keeping the communication she already has.<\/li>\n<li>Activities: imitate object actions (roll a car, tap a drum, feed a doll) and reward any attempt; play people games (ready-set-go bubbles, chase, swing stop-go, tickling only if she seeks it) and pause for her signal; give one-step directions inside routines (\"give cup\", \"sit\", \"shoes on\"): say once, wait, then prompt gently; stretch requests by one small step (point becomes point plus sound; a word becomes a two-word model) without holding back for long.<\/li>\n<li>Measures: copies 3 object actions with support; takes 3 turns in one favourite game; follows 3 familiar directions with less gesture.<\/li>\n<\/ul>\n<p><strong>Month 3 (Feb 2027): Use communication with more people<\/strong><\/p>\n<ul>\n<li>Focus: communicate with both parents and in at least two routines; introduce simple commenting and asking for help.<\/li>\n<li>Activities: place wanted items in view and model \"help\" or a help picture; share books (label one picture, pause, accept a touch, point or sound, then respond warmly); play \"show me\" (point at something interesting and celebrate any shift of attention); practise with a familiar relative once it works with parents.<\/li>\n<li>Measures: requests with two adults; uses a signal for help or a break; shows, gives or points to share interest several times a week.<\/li>\n<\/ul>\n<p><strong>Month 4 (Mar 2027): Play, other children and flexible routines<\/strong><\/p>\n<ul>\n<li>Focus: wider pretend play, supported play near other children, smoother transitions and replacement behaviours.<\/li>\n<li>Activities: pretend sequences (feed doll, wipe mouth, put to bed); play near one calm child for 5–10 minutes with an adult supporting one shared action; first-then cards (\"first clean up, then bubbles\") with a short first task; teach \"break\" and calming choices before difficult routines.<\/li>\n<li>Measures: completes a 2-step pretend sequence with modelling; manages one planned transition with picture support; sometimes uses \"break\" or \"help\" instead of escalating.<\/li>\n<\/ul>\n<p><strong>Month 5 (Apr 2027): Daily living and independence<\/strong><\/p>\n<ul>\n<li>Focus: build communication and step-by-step sequences into dressing, handwashing, clean-up and meals.<\/li>\n<li>Activities: handwashing picture sequence (allow time before helping); dressing participation (push arm through, pull trousers up, put clothes in the basket); clean-up song with 3 objects, then a favourite activity; at meals, request food or drink and practise one short wait.<\/li>\n<li>Measures: completes parts of two self-care routines; follows a 2-item clean-up; communicates at least one need during self-care.<\/li>\n<\/ul>\n<p><strong>Month 6 (May 2027): Consolidate and reassess<\/strong><\/p>\n<ul>\n<li>Focus: review the data, repeat assessments with clinicians, update goals and plan the next six months.<\/li>\n<li>Activities: repeat the same play and routine videos as in month 1; rate each skill as independent, prompted, emerging or not yet seen; ask clinicians to compare real-life change, not only scores; plan preschool support and one shared communication method.<\/li>\n<li>Measures: written progress summary; formal re-evaluation done; next plan has 3–5 measurable goals with named providers.<\/li>\n<\/ul>\n<hr />\n<h2 id=\"6-daily-routine-and-activities\">6. Daily routine and activities<\/h2>\n<h3 id=\"61-practice-inside-daily-routines-4560-minutes-in-total\">6.1 Practice inside daily routines (45–60 minutes in total)<\/h3>\n<ul>\n<li><strong>Morning dressing (5 min):<\/strong> choices, body-part words, one-step directions, helping with dressing.<\/li>\n<li><strong>Breakfast or snack (5–10 min):<\/strong> requesting, choosing, \"more\", \"finished\", waiting 2–5 seconds.<\/li>\n<li><strong>Floor play (10 min):<\/strong> follow her lead, imitate, pause, take turns, add one new action.<\/li>\n<li><strong>Book or song (5–10 min):<\/strong> point, label, fill-in pause, gestures, copying sounds.<\/li>\n<li><strong>Outdoor movement (10–15 min):<\/strong> stop/go, ready-set-go, ball turns, name response during fun.<\/li>\n<li><strong>Bath or handwashing (5 min):<\/strong> picture sequence, body words, asking for help, finishing the routine.<\/li>\n<li><strong>Bedtime (10 min):<\/strong> a predictable quiet sequence, with no stimulating screens.<\/li>\n<\/ul>\n<h3 id=\"62-activity-library\">6.2 Activity library<\/h3>\n<ul>\n<li><strong>Bubbles, ready-set-go:<\/strong> hold the closed bottle, say \"ready, set…\" and pause. Accept any signal, say \"go\" and blow. <em>Builds requesting, anticipation and shared attention.<\/em><\/li>\n<li><strong>Copy-cat play:<\/strong> copy Kashvi's action three times, then add one easy variation. <em>Engagement and imitation.<\/em><\/li>\n<li><strong>Ball roll:<\/strong> sit close, roll, wait, gesture once if needed. Stop after 3–5 good turns. <em>Turn-taking and waiting.<\/em><\/li>\n<li><strong>Choice board:<\/strong> show two real objects or photos, label once, accept a point, touch or word. <em>Making choices.<\/em><\/li>\n<li><strong>Help box:<\/strong> put a favourite toy in a clear closed container and model \"help\" or a help picture. <em>Asking for help.<\/em><\/li>\n<li><strong>Treasure hunt:<\/strong> hide a visible or sounding toy nearby; point and search together. <em>Following a point; shared activity.<\/em><\/li>\n<li><strong>Doll routine:<\/strong> feed, wipe, sleep, modelling one action at a time. <em>Pretend play and sequencing.<\/em><\/li>\n<li><strong>Action songs:<\/strong> clapping, stamping, waving; pause before a familiar action. <em>Copying movements.<\/em><\/li>\n<li><strong>Book pause:<\/strong> label one picture and pause; respond to any touch, point or sound. <em>Commenting and vocabulary.<\/em><\/li>\n<li><strong>First-then:<\/strong> two pictures, a short task first and a favourite activity second. <em>Transitions and flexibility.<\/em><\/li>\n<li><strong>Clean-up race:<\/strong> put 3 items in a basket together and finish with a celebration. <em>Following directions; daily living.<\/em><\/li>\n<li><strong>Calming menu:<\/strong> quiet corner, firm pillow hug if she chooses, water, movement or a break card. <em>Self-regulation.<\/em><\/li>\n<\/ul>\n<p><strong>Low-cost materials:<\/strong> bubbles, ball, blocks, cups, cardboard boxes, family photos, picture cards, dolls, toy animals, crayons, puzzles, laundry basket, everyday utensils. Expensive \"sensory\" products aren't needed unless a therapist identifies a specific need.<\/p>\n<hr />\n<h2 id=\"7-communication-name-response-and-joint-attention\">7. Communication, name response and joint attention<\/h2>\n<h3 id=\"71-functional-communication-and-aac\">7.1 Functional communication and AAC<\/h3>\n<p>AAC (augmentative and alternative communication) means any support beyond speech: gestures, objects, pictures, signs or a device. It can be used while speech is developing and it isn't a last resort. The speech-language pathologist should choose and monitor the system.<\/p>\n<ul>\n<li>Model the communication form while speaking naturally.<\/li>\n<li>Accept every clear form of communication. Don't demand perfect pronunciation.<\/li>\n<li>Keep pictures where the need happens (water picture near the kitchen, help picture near the toy shelf).<\/li>\n<li>Never take away communication as a punishment.<\/li>\n<li>Model language one step above her level: if she reaches, say \"ball\"; if she says \"ball\", say \"more ball\". Give the item without requiring a perfect repeat.<\/li>\n<\/ul>\n<p><strong>First 6 messages to teach<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>Message<\/th>\n<th>Form agreed (word / sign / picture / gesture)<\/th>\n<th>Where the card is kept<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>More<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Help<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Break / stop<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Drink / food<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Open<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>Finished<\/td>\n<td><\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h3 id=\"72-response-to-name\">7.2 Response to name<\/h3>\n<ul>\n<li>Start close and in a quiet room, when Kashvi isn't deeply absorbed.<\/li>\n<li>Say \"Kashvi\" once, warmly, and wait 2 seconds.<\/li>\n<li>If she turns, immediately give something fun (bubbles, a rolling ball, praise with an action).<\/li>\n<li>If she doesn't, move into her view or gently cue her. Don't call 4–5 times.<\/li>\n<li>Do only 5 practice trials a day, then use her name naturally. Slowly add distance and distractions.<\/li>\n<li>Don't use her name when telling her off.<\/li>\n<\/ul>\n<h3 id=\"73-understanding-spoken-directions\">7.3 Understanding spoken directions<\/h3>\n<ul>\n<li>Use concrete one-step directions during real routines.<\/li>\n<li>Keep the wording the same at first (\"give cup\", not several different sentences).<\/li>\n<li>Wait before prompting, and reduce gestures only after she succeeds.<\/li>\n<li>Check that she understands the words, not only the routine pattern.<\/li>\n<\/ul>\n<h3 id=\"74-joint-attention\">7.4 Joint attention<\/h3>\n<ul>\n<li>Respond whenever she points, shows or brings something: name it and share the action.<\/li>\n<li>Point to something interesting and celebrate when she looks at it. Looking at your face isn't required.<\/li>\n<li>Use pauses in songs and people games to give her a reason to check back with you.<\/li>\n<li>Build shared enjoyment instead of repeatedly testing \"look at me\".<\/li>\n<\/ul>\n<p><strong>Measure without over-testing:<\/strong> once a week, under similar conditions, count 10 natural chances as independent, prompted or no response.<\/p>\n<hr />\n<h2 id=\"8-behaviour-and-hyperactivity\">8. Behaviour and hyperactivity<\/h2>\n<p>Behaviour communicates a need or shows that demands are beyond her current skills. Aggression or distress calls for a safety check and a review of the cause, not punishment.<\/p>\n<table>\n<thead>\n<tr>\n<th>Possible reason<\/th>\n<th>Prevention<\/th>\n<th>Skill to teach instead<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Can't ask for an item or help<\/td>\n<td>Keep communication available; offer choices<\/td>\n<td>Request item or help<\/td>\n<\/tr>\n<tr>\n<td>Task too hard or too long<\/td>\n<td>Shorten it; first-then cards; mix in easy steps<\/td>\n<td>Ask for a break or help<\/td>\n<\/tr>\n<tr>\n<td>Unexpected transition<\/td>\n<td>Countdown, timer or picture sequence<\/td>\n<td>\"Finished\" / \"next\"<\/td>\n<\/tr>\n<tr>\n<td>Too much noise or crowding<\/td>\n<td>Reduce noise; offer a quiet space<\/td>\n<td>Signal stop or break<\/td>\n<\/tr>\n<tr>\n<td>Needs movement<\/td>\n<td>Safe movement before sitting tasks<\/td>\n<td>Choose a movement activity<\/td>\n<\/tr>\n<tr>\n<td>Pain, poor sleep, illness, constipation<\/td>\n<td>Medical review and routine care<\/td>\n<td>Communicate pain or discomfort<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>During an episode<\/strong><\/p>\n<ul>\n<li>Keep words brief and your voice neutral.<\/li>\n<li>Keep Kashvi and others safe, and remove dangerous objects.<\/li>\n<li>Reduce demands and stimulation.<\/li>\n<li>Don't try to teach a new skill at peak distress.<\/li>\n<li>Once she's calm, record it in the ABC log (Section 13) and practise the replacement skill in an easy moment.<\/li>\n<\/ul>\n<hr />\n<h2 id=\"9-sensory-support-sleep-feeding-and-screens\">9. Sensory support, sleep, feeding and screens<\/h2>\n<p><strong>Sensory support<\/strong><\/p>\n<ul>\n<li>Let an occupational therapist identify patterns and set functional goals first.<\/li>\n<li>\"Sensory integration\" shouldn't become a generic routine of spinning, brushing or heavy work without assessment and monitoring.<\/li>\n<li>Stop any activity that causes distress, dizziness, pain or breathing difficulty.<\/li>\n<\/ul>\n<p><strong>Sleep<\/strong><\/p>\n<ul>\n<li>Keep a consistent wake time and bedtime.<\/li>\n<li>Use a calm 20–30 minute routine: wash, pyjamas, book or song, bed.<\/li>\n<li>Cut down bright or interactive screens before bed.<\/li>\n<li>Discuss snoring, pauses in breathing, frequent waking or very short sleep with the pediatrician.<\/li>\n<li>Don't start melatonin or any medicine without medical advice.<\/li>\n<\/ul>\n<p><strong>Feeding<\/strong><\/p>\n<ul>\n<li>Keep regular meals and snacks, and offer new foods without pressure.<\/li>\n<li>Don't force-feed or cut out whole food groups without dietitian or medical advice.<\/li>\n<li>Get an assessment for choking, coughing with food, weight loss, dehydration, severe food restriction, persistent vomiting or constipation.<\/li>\n<\/ul>\n<p><strong>Screens<\/strong><\/p>\n<ul>\n<li>Prioritise live interaction, movement, sleep and play.<\/li>\n<li>Watch together when screens are used.<\/li>\n<li>Don't use screens as the only way to calm her.<\/li>\n<li>Replace some screen moments with short, predictable games instead of removing screens suddenly.<\/li>\n<\/ul>\n<hr />\n<h1 id=\"part-2-reports-to-fill-in\">Part 2: Reports to fill in<\/h1>\n<h2 id=\"10-codes-used-in-every-report\">10. Codes used in every report<\/h2>\n<ul>\n<li><strong>Prompt level<\/strong> (aim to move toward I over time): <strong>I<\/strong> = independent, <strong>G<\/strong> = gesture, <strong>V<\/strong> = verbal hint, <strong>M<\/strong> = model (adult shows first), <strong>P<\/strong> = physical help, <strong>NR<\/strong> = no response.<\/li>\n<li><strong>Y / S / N<\/strong> = Yes / Sometimes / No.<\/li>\n<li><strong>0–3 rating<\/strong> = 0 none, 1 low, 2 moderate, 3 good (mood, engagement).<\/li>\n<li><strong>x / y<\/strong> = successes out of opportunities (for example 3/5).<\/li>\n<li><strong>Trend<\/strong> = Improving / Same / Declining.<\/li>\n<li><strong>Status<\/strong> = Not yet seen / Emerging / Prompted / Independent / Generalised (with other people and places).<\/li>\n<\/ul>\n<hr />\n<h2 id=\"reports-in-app\">11–14. Daily, weekly and monthly reports<\/h2><p>In this HTML file the report templates are live forms. Open <a href=\"#reports\">Daily &amp; weekly reports<\/a> to fill in a day, a week summary, a month review or the <a href=\"#reports/abc\">behaviour (ABC) log<\/a>, and <a href=\"#setup\">Goals &amp; team<\/a> for the goal sheet.<\/p><hr><h1 id=\"part-3-reference\">Part 3: Reference<\/h1>\n<h2 id=\"15-urgent-help\">15. Urgent help<\/h2>\n<p><strong>Seek urgent medical help<\/strong> for injury, breathing difficulty, suspected poisoning, loss of consciousness, a first or prolonged seizure, severe dehydration, sudden loss of skills, or behaviour that can't be kept safe.<\/p>\n<p><strong>Contact her clinician promptly<\/strong> for persistent aggression, sleep problems, feeding restriction, pain or loss of skills.<\/p>\n<hr />\n<h2 id=\"16-trusted-resources-and-parent-videos\">16. Trusted resources and parent videos<\/h2>\n<p><strong>Free parent training courses (start here)<\/strong><\/p>\n<ul>\n<li><a href=\"https://www.who.int/teams/mental-health-and-substance-use/treatment-care/who-caregivers-skills-training-for-families-of-children-with-developmental-delays-and-disorders\" target=\"_blank\" rel=\"noopener\" class=\"ext\">WHO Caregiver Skills Training (CST)<\/a>: for families of children aged 2–9; covers engagement, communication, behaviour, daily living and caregiver well-being. The page has the link to register for the free online course.<\/li>\n<li><a href=\"https://www.autismspeaks.org/caregiver-skills-training-program\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Autism Speaks: Caregiver Skills Training program<\/a>: the same WHO programme, with links to the online platform and a podcast.<\/li>\n<li><a href=\"https://www.helpisinyourhands.org/\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Help is in Your Hands (UC Davis MIND Institute)<\/a>: free video modules showing real parents at home. Covers attention to people, communication, joint activity routines and learning opportunities. Needs a free account.<\/li>\n<\/ul>\n<p><strong>Parent videos by topic<\/strong> (watch one, practise it for a week, then ask the trainer to watch you and correct your technique)<\/p>\n<table>\n<thead>\n<tr>\n<th>Topic<\/th>\n<th>Video<\/th>\n<th>Source<\/th>\n<th>Practise with<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Getting started<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=HqfPhAjPYFU\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Introducing the Caregiver Skills Training Program<\/a><\/td>\n<td>Autism Speaks / WHO CST<\/td>\n<td>Overview before Month 1<\/td>\n<\/tr>\n<tr>\n<td>Play and engagement<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=SvpJyb_eMyY\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Using Play to Promote Engagement<\/a><\/td>\n<td>Autism Speaks / WHO CST<\/td>\n<td>Copy-cat play, follow her lead<\/td>\n<\/tr>\n<tr>\n<td>Play and engagement<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=latBmBauKaw\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Using Home Routines to Promote Engagement and Prevent Challenging Behaviour<\/a><\/td>\n<td>Autism Speaks / WHO CST<\/td>\n<td>Daily routines (Section 6.1)<\/td>\n<\/tr>\n<tr>\n<td>Play and engagement<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=kJc0ZohTpMI\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Games to Help Your Child with Autism Communicate<\/a><\/td>\n<td>The Hanen Centre<\/td>\n<td>People games, turn-taking<\/td>\n<\/tr>\n<tr>\n<td>Play and engagement<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=QJAgWdYM_og\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Why Interaction Matters, Part 2<\/a><\/td>\n<td>The Hanen Centre<\/td>\n<td>Back-and-forth play<\/td>\n<\/tr>\n<tr>\n<td>Communication<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=jMgDnFg4GVI\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Creating Opportunities to Communicate<\/a><\/td>\n<td>Autism Speaks / WHO CST<\/td>\n<td>Help box, choices, \"more\"<\/td>\n<\/tr>\n<tr>\n<td>Communication<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=tAkf3YLVL9Y\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Promoting and Responding to Communication<\/a><\/td>\n<td>Autism Speaks / WHO CST<\/td>\n<td>Accepting every form of communication<\/td>\n<\/tr>\n<tr>\n<td>Communication<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=3mmjQJ9eg5I\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Watch, Wait and Listen<\/a><\/td>\n<td>Somerset NHS Foundation Trust<\/td>\n<td>Step 3 of the teaching pattern: wait<\/td>\n<\/tr>\n<tr>\n<td>Communication<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=scwIFiGOw7w\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Simplify Your Language<\/a><\/td>\n<td>Somerset NHS Foundation Trust<\/td>\n<td>One step above her level<\/td>\n<\/tr>\n<tr>\n<td>Communication<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=Jrf7iyK2dN4\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Comment, Not Question<\/a><\/td>\n<td>Somerset NHS Foundation Trust<\/td>\n<td>Book pause, commenting<\/td>\n<\/tr>\n<tr>\n<td>Communication<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=WUpjF0_9mD8\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Non-verbal Communication<\/a><\/td>\n<td>Somerset NHS Foundation Trust<\/td>\n<td>Gestures, pointing<\/td>\n<\/tr>\n<tr>\n<td>Communication<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=-UY5ra4JzF8\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Ready Steady Go Games<\/a><\/td>\n<td>North East London NHS Foundation Trust<\/td>\n<td>Bubbles, ball roll<\/td>\n<\/tr>\n<tr>\n<td>Pictures and AAC<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=zLO0WGMzD9c\" target=\"_blank\" rel=\"noopener\" class=\"ext\">How to Make and Use Visual Supports<\/a><\/td>\n<td>Autism Association of Western Australia<\/td>\n<td>Picture routines, choice board<\/td>\n<\/tr>\n<tr>\n<td>Pictures and AAC<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=Hs-412lhXb0\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Getting Started with PECS<\/a><\/td>\n<td>PECS (Pyramid Educational Consultants)<\/td>\n<td>Only if the speech-language pathologist chooses PECS<\/td>\n<\/tr>\n<tr>\n<td>Transitions<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=fpz9b-ldYgU\" target=\"_blank\" rel=\"noopener\" class=\"ext\">'First and Then' Boards<\/a><\/td>\n<td>Autism Association of Western Australia<\/td>\n<td>First-then card<\/td>\n<\/tr>\n<tr>\n<td>Transitions<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=E26taIXybjM\" target=\"_blank\" rel=\"noopener\" class=\"ext\">First-Then Boards for Children with ASD<\/a><\/td>\n<td>Autism Treatment Network (ATN/AIR-P)<\/td>\n<td>First-then card<\/td>\n<\/tr>\n<tr>\n<td>Behaviour<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=sDidyf4EfWU\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Responding to Challenging Behaviour to Get Attention<\/a><\/td>\n<td>Autism Speaks / WHO CST<\/td>\n<td>Behaviour plan (Section 8)<\/td>\n<\/tr>\n<tr>\n<td>Behaviour<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=SwvLo4UUq4k\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Responding to Challenging Behaviour to Avoid Something<\/a><\/td>\n<td>Autism Speaks / WHO CST<\/td>\n<td>\"Break\" and \"help\" requests<\/td>\n<\/tr>\n<tr>\n<td>Sleep<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=ZMEf8SblkDg\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Autism and Sleep: Support for Parents and Carers<\/a><\/td>\n<td>Medway Child Health Team (NHS)<\/td>\n<td>Bedtime routine (Section 9)<\/td>\n<\/tr>\n<tr>\n<td>Sleep<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=hfrsWZkTadw\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Supporting Sleep in Children with Autism<\/a><\/td>\n<td>South West London and St George's NHS Trust<\/td>\n<td>Bedtime routine<\/td>\n<\/tr>\n<tr>\n<td>Hindi<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=OJ3rkc2sijs\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Autism Parenting Guide: Dr. Sheffali Gulati<\/a><\/td>\n<td>Help 4 Special (Dr. Gulati, child neurologist, AIIMS New Delhi)<\/td>\n<td>General understanding<\/td>\n<\/tr>\n<tr>\n<td>Hindi<\/td>\n<td><a href=\"https://www.youtube.com/watch?v=4H7CsyelOmM\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Why autism happens and what helps: Dr. Sheffali Gulati<\/a><\/td>\n<td>DD News<\/td>\n<td>General understanding<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Reading for parents<\/strong><\/p>\n<ul>\n<li><a href=\"https://www.hanen.org/information-tips/waiting-the-key-to-supporting-your-childs-communication\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Hanen: Observe, Wait and Listen (OWL)<\/a> and the <a href=\"https://www.hanen.org/getmedia/18f8fd9d-8ef7-41d7-818f-5bb165dde4e3/AM-Handout-2026.pdf?ext=.pdf\" target=\"_blank\" rel=\"noopener\" class=\"ext\">OWL handout (PDF)<\/a>.<\/li>\n<li><a href=\"https://hanen.org/information-tips/include-your-childs-interests\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Hanen: Include your child's interests<\/a>: join her play without changing it.<\/li>\n<li><a href=\"https://www.hanen.org/information-tips/rock-in-people-games-building-communication-in-chi\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Hanen: R.O.C.K. in people games<\/a> and <a href=\"https://www.hanen.org/information-tips/what-happens-when-you-play-with-autistic-children-without-toys\" target=\"_blank\" rel=\"noopener\" class=\"ext\">playing without toys<\/a>.<\/li>\n<li><a href=\"https://www.hanen.org/information-tips/timing-is-everything-when-it-comes-to-taking-turns\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Hanen: Timing is everything when taking turns<\/a>.<\/li>\n<li><a href=\"https://www.asha.org/public/speech/disorders/autism/\" target=\"_blank\" rel=\"noopener\" class=\"ext\">ASHA: Autism information for families<\/a> and <a href=\"https://www.asha.org/public/speech/disorders/aac/\" target=\"_blank\" rel=\"noopener\" class=\"ext\">ASHA: Augmentative and alternative communication (AAC)<\/a>.<\/li>\n<li><a href=\"https://firstwordsproject.com/about-16by16/\" target=\"_blank\" rel=\"noopener\" class=\"ext\">FIRST WORDS Project: 16 Gestures by 16 Months<\/a>: photos of early gestures to look for and teach.<\/li>\n<li><a href=\"https://www.cdc.gov/act-early/milestones-in-action/\" target=\"_blank\" rel=\"noopener\" class=\"ext\">CDC Milestones in Action<\/a>: free photo and video library of milestones by age.<\/li>\n<li><a href=\"https://raisingchildren.net.au/autism\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Raising Children Network: Autism<\/a>, including <a href=\"https://raisingchildren.net.au/autism/therapies-guide/pact\" target=\"_blank\" rel=\"noopener\" class=\"ext\">PACT<\/a> (parent video-feedback therapy) and <a href=\"https://raisingchildren.net.au/autism/therapies-guide/video-modelling\" target=\"_blank\" rel=\"noopener\" class=\"ext\">video modelling<\/a>.<\/li>\n<\/ul>\n<p><strong>India: official and hospital resources<\/strong><\/p>\n<ul>\n<li><a href=\"https://rbsk.mohfw.gov.in/RBSK\" target=\"_blank\" rel=\"noopener\" class=\"ext\">RBSK portal (Rashtriya Bal Swasthya Karyakram)<\/a> and the <a href=\"https://nhm.gov.in/images/pdf/programmes/RBSK/RBSK%202.0_Operational_Guidelines_2026_English.pdf\" target=\"_blank\" rel=\"noopener\" class=\"ext\">RBSK 2.0 operational guidelines 2026 (PDF)<\/a>: free assessment and therapy through District Early Intervention Centres (DEIC).<\/li>\n<li><a href=\"https://www.aiims.edu/images/pdf/autism.pdf\" target=\"_blank\" rel=\"noopener\" class=\"ext\">AIIMS New Delhi: Patient information booklet for autism (PDF)<\/a>.<\/li>\n<li><a href=\"https://www.pedneuroaiims.org/parents_information_matrials.html\" target=\"_blank\" rel=\"noopener\" class=\"ext\">AIIMS Child Neurology: Parent information materials<\/a>, including therapy guidelines for parents in English and Hindi.<\/li>\n<li><a href=\"https://www.autism-india.org/Parent-Child-Training-Program.php\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Action For Autism: Parent-Child Training Programme<\/a> (New Delhi).<\/li>\n<li><a href=\"https://niepid.nic.in/en/publications-to-browse/\" target=\"_blank\" rel=\"noopener\" class=\"ext\">NIEPID publications<\/a>, including a Hindi early-intervention manual on speech, language and communication.<\/li>\n<\/ul>\n<p><strong>Research reading<\/strong><\/p>\n<ul>\n<li><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10539413/\" target=\"_blank\" rel=\"noopener\" class=\"ext\">Meta-analysis of parent-implemented interventions (PMC)<\/a>: 51 effect sizes, overall moderate benefit, smaller in lower-bias studies.<\/li>\n<li>Systematic review of parent-mediated joint attention: joint attention improved; evidence for language gains was insufficient.<\/li>\n<li>Parent outcomes in toddler intervention: parent competence improved after intervention.<\/li>\n<\/ul>\n<p><strong>Using videos safely<\/strong><\/p>\n<ul>\n<li>Prefer WHO, NHM/MoHFW, AIIMS or other recognised hospital or university channels.<\/li>\n<li>Watch one topic at a time, practise it, and ask the therapist to correct your technique.<\/li>\n<li>Don't copy activities involving restraint, forced eye contact, rapid spinning, painful touch or unprescribed supplements.<\/li>\n<li>A video can't replace hearing, developmental, speech-language or occupational-therapy assessment.<\/li>\n<\/ul>\n<hr />\n<h2 id=\"17-sources-and-limits\">17. Sources and limits<\/h2>\n<p><strong>Sources<\/strong><\/p>\n<ul>\n<li><em>Multidisciplinary Child Development Report<\/em> (Bhavya.PDF), testing date 28 November 2026: clinical history, scores, impression and recommendations. The telephone number in that report was left out for privacy.<\/li>\n<li>Pediatric neurology consultation, Chaitanya Pediatric Neurology &amp; Child Development Centre, 28 November 2026: concerns, BERA, thyroid tests, behavioural intervention and speech therapy. The handwritten medicine details aren't fully legible.<\/li>\n<li>Parent-provided developmental history: current functional abilities.<\/li>\n<li>WHO, Government of India (RBSK/DEIC), AIIMS New Delhi and peer-reviewed research, as listed in Section 16. On average, parent-mediated approaches improve several child and parent outcomes, but effects vary, and gains in joint attention don't automatically lead to language gains.<\/li>\n<\/ul>\n<p><strong>Limits<\/strong><\/p>\n<ul>\n<li>This file can't confirm hearing status, autism severity, intellectual ability, ADHD or prognosis.<\/li>\n<li>It doesn't prescribe medicine, therapy intensity or a sensory programme.<\/li>\n<li>Targets are provisional until agreed with clinicians who directly assess Kashvi.<\/li>\n<li>If report details and current clinical findings differ, the treating team should reconcile them.<\/li>\n<\/ul>\n<hr />\n<p><em>Kashvi Tiwari: Complete Parent Guide and Therapy Report. Educational support, not a prescription.<\/em><\/p>\n";
+const KEY = 'kashvi-app-v2';
+
+/* ---------- reference data ---------- */
+const GOAL_AREAS=['Functional communication','Response to name','Imitation / turn-taking','One-step directions','Behaviour or daily living'];
+const ROUTINES=['Morning dressing (5 min)','Breakfast / snack (5–10 min)','Floor play (10 min)','Book / song (5–10 min)','Outdoor movement (10–15 min)','Bath / handwashing (5 min)','Bedtime (10 min)'];
+const DISC=['Speech therapy','Behaviour therapy','Occupational therapy','Special education'];
+const O={
+ yn:['','Yes','No'], ysn:['','Yes','Sometimes','No'], fsn:['','Frequently','Sometimes','Never'],
+ r03:['','0 – none','1 – low','2 – moderate','3 – good'],
+ prompt:['','I – independent','G – gesture','V – verbal hint','M – model','P – physical help','NR – no response'],
+ disc:['',...DISC], state:['','Calm','Active / restless','Sleepy','Unwell','Upset'],
+ parent:['','Mother','Father','Both parents','Other family member','No parent present'],
+ meals:['','Normal','Reduced','Refused'], bowel:['','Normal','Constipated','Loose','None today'],
+ med:['','Given as prescribed','Missed a dose','Not started / none prescribed'],
+ trend:['','Improving','Same','Declining'], status:['','Not yet seen','Emerging','Prompted','Independent','Generalised'],
+ decision:['','Continue','Reduce prompt','Change method','Mastered – next step','Pause (causing distress)'],
+ who:['','Mother','Father','Both parents','Relative','All caregivers'], keep:['','Keep','Change','Mastered'],
+ form:['','Word','Sign','Picture card','Gesture','Mixed'], medstat:['','Pending','Booked','Done'],
+ routine:['',...ROUTINES.map(r=>r.replace(/ \(.*\)/,''))]
+};
+const MONTHS={
+ 1:{t:'Connect, assess and set up communication',f:'Finish hearing and medical reviews, find motivators, learn to join Kashvi’s play, establish one easy request and one turn-taking game.',a:['Follow her lead for 5 minutes twice a day: copy her actions, then pause','Offer two visible choices; accept a point, reach, picture or word','Name game: say “Kashvi” once, wait 2 seconds, reward (only 5 trials a day)','Start the behaviour (ABC) log','Set up picture routines for waking, meals, play and bedtime'],m:['At least 20 spontaneous requests a week, by any clear method','Name-response baseline from 10 natural chances','One trigger and one prevention strategy identified']},
+ 2:{t:'Imitation and shared enjoyment',f:'Back-and-forth play, imitation and simple understanding, while keeping the communication she already has.',a:['Imitate object actions (roll a car, tap a drum, feed a doll); reward any attempt','People games: ready-set-go bubbles, chase, swing stop-go; pause for her signal','One-step directions inside routines: “give cup”, “sit”, “shoes on” (say once, wait, then prompt)','Stretch requests by one small step without holding back for long'],m:['Copies 3 object actions with support','Takes 3 turns in one favourite game','Follows 3 familiar directions with less gesture']},
+ 3:{t:'Use communication with more people',f:'Communicate with both parents and in at least two routines; introduce commenting and asking for help.',a:['Put wanted items in view; model “help” or a help picture','Book sharing: label one picture, pause, accept a touch, point or sound','“Show me”: point at something interesting and celebrate any shift of attention','Practise with a familiar relative once it works with parents'],m:['Requests with two adults','Uses a signal for help or a break','Shows, gives or points to share interest several times a week']},
+ 4:{t:'Play, other children and flexible routines',f:'Wider pretend play, supported play near other children, smoother transitions and replacement behaviours.',a:['Pretend sequence: feed doll, wipe mouth, put to bed','Play near one calm child for 5–10 minutes with adult support','First-then cards (“first clean up, then bubbles”) with a short first task','Teach “break” and calming choices before difficult routines'],m:['Completes a 2-step pretend sequence with modelling','Manages one planned transition with picture support','Sometimes uses “break” or “help” instead of escalating']},
+ 5:{t:'Daily living and independence',f:'Build communication and step-by-step sequences into dressing, handwashing, clean-up and meals.',a:['Handwashing picture sequence (allow time before helping)','Dressing participation: push arm through, pull trousers up, clothes in basket','Clean-up song with 3 objects, then a favourite activity','At meals: request food or drink and practise one short wait'],m:['Completes parts of two self-care routines','Follows a 2-item clean-up','Communicates at least one need during self-care']},
+ 6:{t:'Consolidate and reassess',f:'Review the data, repeat assessments with clinicians, update goals and plan the next six months.',a:['Repeat the same play and routine videos as in month 1','Rate each skill: independent, prompted, emerging or not yet seen','Ask clinicians to compare real-life change, not only scores','Plan preschool support and one shared communication method'],m:['Written progress summary','Formal re-evaluation done','Next plan has 3–5 measurable goals with named providers']}
+};
+const VIDEOS=[
+ {id:'HqfPhAjPYFU',t:'Introducing the Caregiver Skills Training Program',s:'Autism Speaks / WHO CST',c:'Getting started',u:'Watch first: an overview of the whole parent programme.',m:[1]},
+ {id:'SvpJyb_eMyY',t:'Using Play to Promote Engagement',s:'Autism Speaks / WHO CST',c:'Play & engagement',u:'Copy-cat play and following her lead (Month 1 home activity).',m:[1,2]},
+ {id:'latBmBauKaw',t:'Using Home Routines to Promote Engagement & Prevent Challenging Behaviour',s:'Autism Speaks / WHO CST',c:'Play & engagement',u:'Practice inside the daily routines (morning, meals, bath, bedtime).',m:[1,5]},
+ {id:'kJc0ZohTpMI',t:'Games to Help your Child with Autism Communicate',s:'The Hanen Centre',c:'Play & engagement',u:'People games and turn-taking with pauses.',m:[2]},
+ {id:'QJAgWdYM_og',t:'Why Interaction Matters – Part 2',s:'The Hanen Centre',c:'Play & engagement',u:'Back-and-forth interaction; why waiting matters.',m:[1,2]},
+ {id:'jMgDnFg4GVI',t:'Creating Opportunities to Communicate and Prevent Challenging Behaviour',s:'Autism Speaks / WHO CST',c:'Communication',u:'Help box, two choices, “more” – step 1 of the teaching pattern.',m:[1,3]},
+ {id:'tAkf3YLVL9Y',t:'Promoting and Responding to Communication',s:'Autism Speaks / WHO CST',c:'Communication',u:'Accept every form of communication and respond immediately.',m:[1,3]},
+ {id:'3mmjQJ9eg5I',t:'Watch, Wait and Listen',s:'Somerset NHS Foundation Trust',c:'Communication',u:'Step 3 of the teaching pattern: wait 2–5 seconds.',m:[1]},
+ {id:'scwIFiGOw7w',t:'Simplify Your Language',s:'Somerset NHS Foundation Trust',c:'Communication',u:'Model language one step above her level; same cue words every time.',m:[2,3]},
+ {id:'Jrf7iyK2dN4',t:'Comment, Not Question',s:'Somerset NHS Foundation Trust',c:'Communication',u:'Book pause and commenting instead of testing.',m:[3]},
+ {id:'WUpjF0_9mD8',t:'Non-verbal Communication',s:'Somerset NHS Foundation Trust',c:'Communication',u:'Gestures and pointing count as communication.',m:[1,3]},
+ {id:'-UY5ra4JzF8',t:'Ready Steady Go Games',s:'North East London NHS Foundation Trust',c:'Communication',u:'Bubbles and ball roll: pause before “go”.',m:[1,2]},
+ {id:'zLO0WGMzD9c',t:'How to Make and Use Visual Supports',s:'Autism Association of Western Australia',c:'Pictures & AAC',u:'Picture routines and the choice board.',m:[1,4]},
+ {id:'Hs-412lhXb0',t:'Getting Started with Using PECS',s:'PECS (Pyramid Educational Consultants)',c:'Pictures & AAC',u:'Only if the speech-language pathologist chooses PECS for Kashvi.',m:[1,3]},
+ {id:'fpz9b-ldYgU',t:'‘First and Then’ Boards',s:'Autism Association of Western Australia',c:'Transitions',u:'First-then card for transitions (Month 4).',m:[4]},
+ {id:'E26taIXybjM',t:'First-Then Boards for Children with Autism Spectrum Disorder',s:'Autism Treatment Network (ATN/AIR-P)',c:'Transitions',u:'Making and using a first-then board.',m:[4]},
+ {id:'sDidyf4EfWU',t:'Responding to Challenging Behaviour to Get Attention',s:'Autism Speaks / WHO CST',c:'Behaviour',u:'Use with the behaviour plan and the ABC log.',m:[1,4]},
+ {id:'SwvLo4UUq4k',t:'Responding to Challenging Behaviour to Avoid Something',s:'Autism Speaks / WHO CST',c:'Behaviour',u:'Teach “break” and “help” instead of escaping.',m:[4]},
+ {id:'ZMEf8SblkDg',t:'Autism and Sleep – Support for Parents and Carers',s:'Medway Child Health Team (NHS)',c:'Sleep',u:'Calm, predictable bedtime routine.',m:[1]},
+ {id:'hfrsWZkTadw',t:'Supporting Sleep in Children with Autism',s:'South West London & St George’s NHS Trust',c:'Sleep',u:'Bedtime routine and screens before bed.',m:[1]},
+ {id:'OJ3rkc2sijs',t:'Autism Parenting Guide – Dr. Sheffali Gulati',s:'Help 4 Special (Dr. Gulati, child neurologist, AIIMS New Delhi)',c:'Hindi',u:'General understanding for parents and family.',m:[1],hi:1},
+ {id:'4H7CsyelOmM',t:'क्यों होता है Autism और क्या मदद करता है – Dr. Sheffali Gulati',s:'DD News',c:'Hindi',u:'General understanding for grandparents and relatives. Follow your own clinicians’ advice.',m:[1],hi:1}
+];
+const RES=[
+ {c:'Free courses',t:'WHO Caregiver Skills Training (CST)',s:'World Health Organization',u:'https://www.who.int/teams/mental-health-and-substance-use/treatment-care/who-caregivers-skills-training-for-families-of-children-with-developmental-delays-and-disorders',d:'Free programme for families of children aged 2–9. The page links to registration for the online course with quick-tip videos.'},
+ {c:'Free courses',t:'Autism Speaks: Caregiver Skills Training program',s:'Autism Speaks',u:'https://www.autismspeaks.org/caregiver-skills-training-program',d:'The WHO programme: online platform, videos and podcast.'},
+ {c:'Free courses',t:'Autism Speaks Quick Tips playlist (YouTube)',s:'Autism Speaks',u:'https://www.youtube.com/playlist?list=PLt1KSMgVd6T0qOmhGpxjHEFSTIV7E2GtG',d:'All seven WHO CST quick-tip videos in order.'},
+ {c:'Free courses',t:'Help is in Your Hands',s:'UC Davis MIND Institute',u:'https://www.helpisinyourhands.org/',d:'Free video modules with real parents at home: attention to people, communication, joint activity routines. Free account needed.'},
+ {c:'Reading',t:'Observe, Wait and Listen (OWL)',s:'The Hanen Centre',u:'https://www.hanen.org/information-tips/waiting-the-key-to-supporting-your-childs-communication',d:'How waiting helps your child start communicating.'},
+ {c:'Reading',t:'OWL handout (PDF)',s:'The Hanen Centre',u:'https://www.hanen.org/getmedia/18f8fd9d-8ef7-41d7-818f-5bb165dde4e3/AM-Handout-2026.pdf?ext=.pdf',d:'One-page printable handout for the fridge.'},
+ {c:'Reading',t:'Include your child’s interests',s:'The Hanen Centre',u:'https://hanen.org/information-tips/include-your-childs-interests',d:'Join her play without changing it, then stop and wait.'},
+ {c:'Reading',t:'R.O.C.K. in people games',s:'The Hanen Centre',u:'https://www.hanen.org/information-tips/rock-in-people-games-building-communication-in-chi',d:'Repeat, Opportunity, Cue, Keep it going – for peekaboo, bouncing, chase.'},
+ {c:'Reading',t:'Playing without toys',s:'The Hanen Centre',u:'https://www.hanen.org/information-tips/what-happens-when-you-play-with-autistic-children-without-toys',d:'People games and songs with pauses.'},
+ {c:'Reading',t:'Timing is everything when taking turns',s:'The Hanen Centre',u:'https://www.hanen.org/information-tips/timing-is-everything-when-it-comes-to-taking-turns',d:'Wait before her turn; respond immediately after it.'},
+ {c:'Reading',t:'Autism: information for families',s:'ASHA',u:'https://www.asha.org/public/speech/disorders/autism/',d:'Speech-language pathology view of autism and therapy.'},
+ {c:'Reading',t:'Augmentative and alternative communication (AAC)',s:'ASHA',u:'https://www.asha.org/public/speech/disorders/aac/',d:'Pictures, signs and devices support speech; they don’t stop it.'},
+ {c:'Reading',t:'16 Gestures by 16 Months',s:'FIRST WORDS Project',u:'https://firstwordsproject.com/about-16by16/',d:'Photos of early gestures (give, show, wave, point, clap) to look for and teach.'},
+ {c:'Reading',t:'Milestones in Action (photos and videos)',s:'CDC – Learn the Signs. Act Early.',u:'https://www.cdc.gov/act-early/milestones-in-action/',d:'Free library of milestone videos by age.'},
+ {c:'Reading',t:'Autism guide for parents',s:'Raising Children Network',u:'https://raisingchildren.net.au/autism',d:'Parent articles and videos on communication, behaviour, sleep and daily life.'},
+ {c:'Reading',t:'PACT: parent video-feedback therapy',s:'Raising Children Network',u:'https://raisingchildren.net.au/autism/therapies-guide/pact',d:'Why filming short play clips for the therapist helps.'},
+ {c:'India',t:'RBSK portal',s:'Ministry of Health & Family Welfare',u:'https://rbsk.mohfw.gov.in/RBSK',d:'Rashtriya Bal Swasthya Karyakram: free screening and District Early Intervention Centres (DEIC).'},
+ {c:'India',t:'RBSK 2.0 operational guidelines 2026 (PDF)',s:'National Health Mission',u:'https://nhm.gov.in/images/pdf/programmes/RBSK/RBSK%202.0_Operational_Guidelines_2026_English.pdf',d:'What DEICs provide: psychologists, speech therapists, audiologists, OTs – free of cost.'},
+ {c:'India',t:'Patient information booklet for autism (PDF)',s:'AIIMS New Delhi',u:'https://www.aiims.edu/images/pdf/autism.pdf',d:'Structured teaching, speech therapy, behaviour, sensory integration, rights.'},
+ {c:'India',t:'Parent information materials (English & Hindi)',s:'AIIMS Child Neurology',u:'https://www.pedneuroaiims.org/parents_information_matrials.html',d:'Includes therapy guidelines for parents and caregivers in Hindi.'},
+ {c:'India',t:'Parent-Child Training Programme',s:'Action For Autism, New Delhi',u:'https://www.autism-india.org/Parent-Child-Training-Program.php',d:'Group parent training with therapists, 9–12 weeks.'},
+ {c:'India',t:'NIEPID publications',s:'National Institute for the Empowerment of Persons with Intellectual Disabilities',u:'https://niepid.nic.in/en/publications-to-browse/',d:'Includes a Hindi early-intervention manual on speech, language and communication.'},
+ {c:'Research',t:'Meta-analysis of parent-implemented interventions',s:'PubMed Central',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10539413/',d:'51 effect sizes: moderate average benefit, smaller in lower-bias studies.'}
+];
+const TEAM=['Lead clinician / coordinator','Pediatric neurologist','Speech-language pathologist','Behaviour therapist / clinical psychologist','Occupational therapist','Special educator','Audiologist / ENT'];
+const VERIFY=[
+ ['Following commands','Parent: “mostly with gestures”. Doctor: “does not follow commands”. Report: “responses to commands were observed”.'],
+ ['Pointing','Parent: points but doesn’t look at parent. Doctor: “indirect pointing” (handwriting partly unclear).'],
+ ['Pretend play','Reported earlier, but “pretend-feeds doll” is still unanswered.'],
+ ['Spontaneous words','Parent: 1–5 words. Doctor: “a few scripted words occasionally”. List the exact words used without prompting.']
+];
+const NINE=[['Waves bye-bye','ysn'],['Claps on request','ysn'],['Brings an item on spoken request, without a gesture','ysn'],['Pretend-feeds a doll or pretend-cooks','ysn'],['Repeats, arranges or spins objects','fsn'],['Sensitive to loud sounds','ysn'],['Responds when an unfamiliar person calls her','ysn'],['Takes turns with a ball','ysn'],['Uses gestures to request (reach, point, pull hand)','ysn']];
+const MEDICAL=[
+ ['Hearing test (BERA/ABR)','Audiologist / ENT','Written interpretation and follow-up'],
+ ['Thyroid test (T3, T4, TSH)','Pediatric neurologist','Results and follow-up'],
+ ['Confirm medicines','Prescribing clinic / pharmacist','Exact syrup names, doses, duration (prescription not fully legible)'],
+ ['Developmental review','Developmental pediatrician / neurologist','Sleep, feeding, constipation, safety, hyperactivity, reassessment tools'],
+ ['Speech-language assessment','RCI-recognised speech-language pathologist','Understanding, expression, gestures, imitation, AAC/picture support'],
+ ['Occupational-therapy assessment','Qualified occupational therapist','Sensory processing, fine motor, self-care, regulation'],
+ ['Behaviour plan and parent coaching','Clinical psychologist / behaviour professional','Functional behaviour assessment; positive, non-punitive plan'],
+ ['Special education','RCI-registered special educator','Play-based learning, imitation, classroom readiness'],
+ ['Government support (RBSK / DEIC)','Anganwadi/ASHA, district hospital or CMHO','Free assessment and therapy at the District Early Intervention Centre'],
+ ['Reassessment (ISAA, CBCL, DQ)','Assessment team','Around May 2027; compare real-life change, not only scores']
+];
+const AAC=['More','Help','Break / stop','Drink / food','Open','Finished'];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const fd=d=>d.toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=pd(s);d.setUTCDate(d.getUTCDate()+n);return fd(d)};
+const mondayOf=s=>{const d=pd(s);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return fd(d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmt=(s,o)=>pd(s).toLocaleDateString('en-IN',Object.assign({timeZone:'UTC'},o));
+const nice=s=>fmt(s,{day:'numeric',month:'short',year:'numeric'});
+const short=s=>fmt(s,{weekday:'short',day:'numeric',month:'short'});
+const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
+const has=v=>v!==undefined&&v!==null&&v!=='';
+
+/* ---------- state ---------- */
+function defaultState(){
+ return {v:2,savedAt:0,start:mondayOf(todayStr()),weekCount:1,days:{},weeks:{},months:{},abc:{_n:6},
+  plan:{},setup:{team_1_name:'Prof. Dr. Pawan Kumar Ghanghoriya, Chaitanya Pediatric Neurology & Child Development Centre, Jabalpur',team_1_phone:'0761-4055419 / 74009 37810'},watch:{}};
+}
+let state;
+(function load(){
+ let seed=null,local=null;
+ try{seed=JSON.parse(document.getElementById('seed').textContent)}catch(e){}
+ try{local=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ const ok=x=>x&&x.v===2;
+ if(ok(seed)&&ok(local))state=(seed.savedAt||0)>(local.savedAt||0)?seed:local;
+ else state=ok(local)?local:ok(seed)?seed:defaultState();
+ const d=defaultState();for(const k in d)if(!(k in state))state[k]=d[k];
+})();
+let saveTimer;
+function save(){
+ state.savedAt=Date.now();
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(state));flash('✓ Saved')}catch(e){flash('⚠ Not saved – use Save & print → backup')}},250);
+}
+function flash(t){const s=$('#status');s.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>s.textContent='',1800)}
+
+/* ---------- editable plan (falls back to the guide's defaults) ---------- */
+function P(){return state.plan||(state.plan={})}
+function lines(k,def){const p=P();return(k in p)?String(p[k]).split('\n').map(x=>x.trim()).filter(Boolean):def}
+function goalAreas(){const p=P(),n=p.goalCount||GOAL_AREAS.length;return Array.from({length:n},(_,i)=>has(p['goal_'+i])?p['goal_'+i]:(GOAL_AREAS[i]||'Goal '+(i+1)))}
+const goalRows=()=>Math.min(10,Math.max(1,num(P().goalRows)||4));
+const routines=()=>lines('rt',ROUTINES);
+const discs=()=>lines('disc',DISC);
+const trackers=()=>lines('trk',[]).map(x=>{const[l,mx]=x.split('|').map(y=>y.trim());return{l,max:num(mx)}});
+const monthCount=()=>Math.min(24,Math.max(1,num(P().monthCount)||6));
+function getMonth(m){
+ if(m>monthCount())return null;
+ const p=P(),d=MONTHS[m]||{t:'Month '+m,f:'',a:[],m:[]},k='m_'+m+'_';
+ return{t:(k+'t' in p)&&has(p[k+'t'])?p[k+'t']:d.t,f:(k+'f' in p)?p[k+'f']:d.f,a:lines(k+'a',d.a),m:lines(k+'m',d.m)};
+}
+Object.defineProperty(O,'disc',{get:()=>['',...discs()]});
+Object.defineProperty(O,'routine',{get:()=>['',...routines().map(r=>r.replace(/ \(.*\)/,''))]});
+
+/* ---------- calendar model ---------- */
+const weekStart=n=>addDays(state.start,7*(n-1));
+const weekDays=n=>Array.from({length:7},(_,i)=>addDays(weekStart(n),i));
+const weekOf=s=>Math.floor((pd(s)-pd(state.start))/864e5/7)+1;
+function monthOfWeek(n){const a=pd(addDays(weekStart(n),3)),b=pd(addDays(state.start,3));return Math.max(1,(a.getUTCFullYear()-b.getUTCFullYear())*12+a.getUTCMonth()-b.getUTCMonth()+1)}
+const monthLabelOfWeek=n=>fmt(addDays(weekStart(n),3),{month:'long',year:'numeric'});
+const range=n=>fmt(weekStart(n),{day:'numeric',month:'short'})+' – '+fmt(addDays(weekStart(n),6),{day:'numeric',month:'short'});
+function weeksUntilPlanEnd(){let n=1;while(monthOfWeek(n+1)<=monthCount())n++;return n}
+function ensureWeek(n){if(n>state.weekCount){state.weekCount=n;save()}}
+function dayStatus(s){const d=state.days[s];if(!d)return'empty';if(d._done)return'done';return Object.keys(d).some(k=>k[0]!=='_'&&has(d[k]))?'partial':'empty'}
+function weekStatus(n){const w=state.weeks[n];if(w&&w._done)return'done';const any=(w&&Object.keys(w).some(k=>k[0]!=='_'&&has(w[k])))||weekDays(n).some(d=>dayStatus(d)!=='empty');return any?'partial':'empty'}
+function goalOpts(){return[['','—'],...goalAreas().map((a,i)=>{const g=state.setup[`sg_${i}_goal`];return[String(i+1),`${i+1}. ${a}${g?': '+g.slice(0,40):''}`]})]}
+
+/* ---------- form builder ---------- */
+let cur=null;
+function inp(o,k,f){
+ const v=o[k]??'';const ph=esc(f.ph||'');
+ switch(f.t){
+  case 'area':return `<textarea data-k="${k}" rows="${f.rows||2}" placeholder="${ph||' '}">${esc(v)}</textarea>`;
+  case 'sel':{const list=typeof f.o==='function'?f.o():(O[f.o]||f.o);return `<select data-k="${k}" class="${has(v)?'filled':''}">${list.map(x=>{const[val,lab]=Array.isArray(x)?x:[x,x];return `<option value="${esc(val)}"${String(val)===String(v)?' selected':''}>${esc(lab||'—')}</option>`}).join('')}</select>`}
+  case 'num':return `<input type="number" inputmode="decimal" min="0"${f.max?` max="${f.max}"`:''} data-k="${k}" value="${esc(v)}" placeholder="${ph||' '}">`;
+  case 'chk':return `<input type="checkbox" data-k="${k}"${v?' checked':''}>`;
+  case 'time':case 'date':return `<input type="${f.t}" data-k="${k}" value="${esc(v)}">`;
+  default:return `<input type="text" data-k="${k}" value="${esc(v)}" placeholder="${ph||' '}">`;
+ }
+}
+const fields=(o,list)=>`<div class="grid">${list.map(f=>`<label class="fld ${f.w||''}"><span>${f.l}</span>${inp(o,f.k,f)}</label>`).join('')}</div>`;
+function table(o,tk,cols,rows,opt={}){
+ const rl=typeof rows==='number'?Array.from({length:rows},(_,i)=>opt.num?String(i+1):''):rows;
+ const showLab=rl.some(r=>r!=='');
+ let h=`<div class="tw"><table><thead><tr>${showLab?`<th>${opt.lab||''}</th>`:''}${(opt.info||[]).map(x=>`<th>${x}</th>`).join('')}${cols.map(c=>`<th>${c.l}</th>`).join('')}${opt.calc?`<th>${opt.calcLabel}</th>`:''}</tr></thead><tbody>`;
+ rl.forEach((r,i)=>{const lab=Array.isArray(r)?r[0]:r,info=Array.isArray(r)?r.slice(1):[];
+  h+=`<tr>${showLab?`<th>${esc(lab)}</th>`:''}${info.map(x=>`<td class="hint">${esc(x)}</td>`).join('')}${cols.map(c=>`<td style="${c.w?`min-width:${c.w}px`:''}">${inp(o,`${tk}_${i}_${c.k}`,c.oRow?Object.assign({},c,{o:c.oRow(i)}):c)}</td>`).join('')}${opt.calc?`<td class="calc" data-calc="${opt.calc}" data-r="${i}">${CALC[opt.calc](o,i)}</td>`:''}</tr>`});
+ return h+'</tbody></table></div>';
+}
+const card=(title,body,badge)=>`<section class="card part ${badge||''}"><h3>${title}${badge?`<span class="badge b-${badge}">${{trainer:'Trainer fills',parent:'Parent fills',both:'Trainer + parent',auto:'Filled automatically'}[badge]}</span>`:''}</h3>${body}</section>`;
+const CALC={
+ gpct:(o,r)=>{const opp=num(o[`a_g_${r}_opp`]),ind=num(o[`a_g_${r}_ind`]);return opp?Math.round(ind/opp*100)+'%':'–'},
+ homemin:o=>{let t=0;for(let i=0;i<routines().length;i++)t+=num(o[`b_r_${i}_min`]);return t+' min'},
+ sleep:o=>sleepText(o)||'–'
+};
+function sleepMins(o){if(!has(o.b_bed)||!has(o.b_wake))return null;const[a,b]=o.b_bed.split(':').map(Number),[c,d]=o.b_wake.split(':').map(Number);return((c*60+d)-(a*60+b)+1440)%1440}
+function sleepText(o){const m=sleepMins(o);if(m===null)return'';return (m/60).toFixed(1)+' h'+(has(o.b_wakings)?`, ${o.b_wakings} waking${o.b_wakings==1?'':'s'}`:'')}
+function refreshCalc(root){
+ root.querySelectorAll('[data-calc]').forEach(el=>{el.innerHTML=CALC[el.dataset.calc](cur,+el.dataset.r)});
+ root.querySelectorAll('[data-part]').forEach(p=>{const ins=[...p.querySelectorAll('[data-k]')];const f=ins.filter(i=>i.type==='checkbox'?i.checked:has(i.value)).length;const pct=ins.length?Math.round(f/ins.length*100):0;const bar=p.querySelector('.prog i'),t=p.querySelector('.progtxt');if(bar)bar.style.width=pct+'%';if(t)t.textContent=`${f} of ${ins.length} filled`});
+}
+function autoGrow(root){root.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(38,t.scrollHeight+2)+'px'})}
+
+/* ---------- daily report ---------- */
+function dayHTML(date,o,print){
+ const n=weekOf(date),m=monthOfWeek(n),mp=getMonth(m);
+ const head=`<section class="card"><div class="pagehead"><div><h2>Daily report: ${fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h2>
+  <div class="sub">Week ${n} (${range(n)}) · Month ${m}: ${mp?mp.t:'Follow the updated plan'} · ${o._done?'<b style="color:var(--green)">Marked complete</b>':'Not marked complete'}</div></div>
+  ${print?'':`<div class="row noprint">
+   <a class="btn sm" href="#reports/day/${addDays(date,-1)}">◀ Previous day</a><a class="btn sm" href="#reports/day/${addDays(date,1)}">Next day ▶</a>
+   <a class="btn sm" href="#reports/week/${n}">Week ${n} report</a>
+   <button class="btn sm" data-act="copyplan">Copy home plan from last report</button>
+   <button class="btn sm" data-act="print">🖨 Print this day</button>
+   <button class="btn sm ${o._done?'':'ok'}" data-act="doneday">${o._done?'Undo complete':'✓ Mark day complete'}</button></div>`}
+ </div></section>`;
+ const wk=state.weeks[n]||{};
+ const focus=(print||!mp?'':`<details class="focus noprint"><summary><b>Month ${m} practice focus: ${esc(mp.t)}</b> (tap to show)</summary><ul>${mp.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="margin-top:6px"><b>5-step teaching pattern:</b> 1. Arrange a reason to communicate · 2. Short cue once · 3. Wait 2–5 s · 4. Least help needed · 5. Reward immediately</div><div style="margin-top:6px"><a href="#plan/month-${m}">✎ Edit Month ${m} plan</a></div></details>`)
+  +(has(wk.wf_focus)||has(wk.wf_targets)?`<div class="focus"><b>Week ${n} focus:</b> ${esc(wk.wf_focus||'')}${has(wk.wf_targets)?`<br><b>Targets:</b> ${esc(wk.wf_targets)}`:''} ${print?'':`<a class="noprint" href="#reports/week/${n}">✎ edit</a>`}</div>`:'')
+  +card('Today’s focus',fields(o,[{k:'d_focus',l:'What we will work on today (optional)',t:'area',w:'half',ph:'e.g. “more” sign at snack, name game in the park'},{k:'d_note',l:'Special events today (visitors, travel, illness, new medicine)',t:'area',w:'half'}]),'both');
+ const A=`<details class="partwrap" open data-part="a"><summary>Part A: Session record <span class="badge b-trainer">Trainer fills</span><span class="prog"><i></i></span><span class="progtxt"></span></summary>
+ ${card('Session details',fields(o,[
+  {k:'a_trainer',l:'Trainer name',ph:'Name'},{k:'a_disc',l:'Discipline',t:'sel',o:'disc'},{k:'a_sess',l:'Session no.',t:'num'},
+  {k:'a_start',l:'Start time',t:'time'},{k:'a_end',l:'End time',t:'time'},{k:'a_parent',l:'Parent present',t:'sel',o:'parent'},
+  {k:'a_state',l:'Kashvi’s state on arrival',t:'sel',o:'state'},{k:'a_mood',l:'Mood (0–3)',t:'sel',o:'r03'},{k:'a_eng',l:'Engagement (0–3)',t:'sel',o:'r03'},
+  {k:'a_att',l:'Longest attention on one activity (min)',t:'num'}]),'trainer')}
+ ${card('Goals worked on',`<p class="hint">Count opportunities, then how many were independent, prompted or no response. % independent is calculated automatically.</p>`+table(o,'a_g',[
+  {k:'goal',l:'Goal',t:'sel',o:goalOpts,w:180},{k:'act',l:'Activity used',w:140},{k:'opp',l:'Opportunities',t:'num',w:70},{k:'ind',l:'Independent',t:'num',w:70},
+  {k:'pro',l:'Prompted',t:'num',w:70},{k:'nr',l:'No response',t:'num',w:70},{k:'hp',l:'Highest prompt',t:'sel',o:'prompt',w:120},{k:'notes',l:'Notes',w:140}],goalRows(),{calc:'gpct',calcLabel:'% indep.'}),'trainer')}
+ ${card('Communication and behaviour in session',fields(o,[
+  {k:'a_name_i',l:'Name response: turned on her own (of 10)',t:'num',max:10},{k:'a_name_p',l:'Turned after a prompt (of 10)',t:'num',max:10},{k:'a_name_n',l:'No response (of 10)',t:'num',max:10},
+  {k:'a_words_s',l:'Words used spontaneously (list)',t:'area'},{k:'a_words_p',l:'Words used with a prompt (list)',t:'area'},
+  {k:'a_gest',l:'Gestures, pointing, pictures or signs',t:'area'},{k:'a_imit',l:'Imitation of actions or sounds',t:'area'},{k:'a_share',l:'Looking at face or sharing interest',t:'area'},
+  {k:'a_beh_n',l:'Behaviour episodes (number)',t:'num'},{k:'a_beh_m',l:'Total minutes',t:'num'},{k:'a_beh_t',l:'Trigger'},{k:'a_beh_h',l:'What helped'},
+  {k:'a_mot_y',l:'Motivators that worked'},{k:'a_mot_n',l:'Motivators that didn’t work'},{k:'a_new',l:'New skill or first-time behaviour',t:'area',w:'half'},{k:'a_distress',l:'Anything that caused distress (stop or change it)',t:'area',w:'half'}]),'trainer')}
+ ${card('Home plan for today (maximum 2 strategies)',`<p class="hint">Write the exact words and reward so every adult does the same thing.</p>`+table(o,'a_hp',[
+  {k:'strat',l:'Strategy',w:160},{k:'cue',l:'Exact cue words',w:120},{k:'prompt',l:'Prompt to use',t:'sel',o:'prompt',w:120},{k:'reward',l:'Reward',w:100},{k:'times',l:'Times a day',t:'num',w:60},{k:'routine',l:'Routine',t:'sel',o:'routine',w:130}],2,{num:1,lab:'#'})+fields(o,[
+  {k:'a_demo',l:'Demonstrated to parent',t:'sel',o:'yn'},{k:'a_prac',l:'Parent practised in front of trainer',t:'sel',o:'yn'},{k:'a_sign',l:'Trainer signature / name'},{k:'a_fb',l:'Feedback on parent’s technique',t:'area',w:'wide'}]),'trainer')}
+ </details>`;
+ const B=`<details class="partwrap" open data-part="b"><summary>Part B: Home record <span class="badge b-parent">Parent fills (evening)</span><span class="prog"><i></i></span><span class="progtxt"></span></summary>
+ ${card('Practice inside daily routines',`<p class="hint">Short 3–5 minute moments. Total today: <b data-calc="homemin" data-r="0">${CALC.homemin(o)}</b> (aim for 45–60 min).</p>`+table(o,'b_r',[
+  {k:'min',l:'Minutes',t:'num',w:70},{k:'did',l:'What Kashvi did',t:'sel',o:'prompt',w:140},{k:'notes',l:'Notes',w:200}],routines(),{lab:'Routine'}),'parent')}
+ ${card('Today’s counts',fields(o,[
+  {k:'b_req',l:'Spontaneous requests (any method)',t:'num'},{k:'b_name',l:'Name practice: turned on her own (of 5)',t:'num',max:5},
+  {k:'b_dir',l:'One-step directions followed (of 5)',t:'num',max:5},{k:'b_dir_which',l:'Which directions'},{k:'b_turns',l:'Longest turn-taking run (turns)',t:'num'},
+  {k:'b_newwords',l:'New words or gestures used without prompting',t:'area',w:'wide'}]),'parent')}
+ ${trackers().length?card('Extra things to track',`<p class="hint">Set by the family and trainer in <a href="#plan/trackers">Edit plan</a>. Weekly totals appear in the weekly report.</p>`+fields(o,trackers().map((tr,i)=>({k:'b_t_'+i,l:esc(tr.l)+(tr.max?` (of ${tr.max})`:''),t:'num',max:tr.max||undefined}))),'parent'):''}
+ ${card('Health and routine',fields(o,[
+  {k:'b_bed',l:'Bedtime last night',t:'time'},{k:'b_wake',l:'Wake-up time',t:'time'},{k:'b_wakings',l:'Night wakings',t:'num'},
+  {k:'b_nap',l:'Daytime nap (min)',t:'num'},{k:'b_meals',l:'Meals',t:'sel',o:'meals'},{k:'b_bowel',l:'Bowel movement',t:'sel',o:'bowel'},
+  {k:'b_med',l:'Medicine',t:'sel',o:'med'},{k:'b_screen',l:'Screen time (min)',t:'num'},{k:'b_screen_tog',l:'Watched together',t:'sel',o:'yn'},
+  {k:'b_ill',l:'Unwell, fever or pain (details)',w:'wide'}])+`<p class="hint">Sleep: <b data-calc="sleep" data-r="0">${CALC.sleep(o)}</b></p>`,'parent')}
+ ${card('Behaviour at home',fields(o,[
+  {k:'b_beh_n',l:'Episodes (number)',t:'num'},{k:'b_beh_m',l:'Total minutes',t:'num'},{k:'b_hurt',l:'Anyone hurt',t:'sel',o:'yn'},
+  {k:'b_beh_t',l:'Main trigger'},{k:'b_beh_h',l:'What helped'}])+`<p class="hint">For a serious episode, also add a row to the <a href="#reports/abc">behaviour (ABC) log</a>.</p>`,'parent')}
+ ${card('Notes for the trainer',fields(o,[
+  {k:'b_best',l:'Best moment today',t:'area'},{k:'b_hard',l:'What was difficult',t:'area'},{k:'b_q',l:'Question for the trainer',t:'area'},{k:'b_by',l:'Filled in by'}]),'parent')}
+ </details>`;
+ return head+focus+A+B;
+}
+
+/* ---------- weekly report ---------- */
+function weekCalc(n){
+ const days=weekDays(n),rows=[];
+ const val=(d,f)=>{const o=state.days[d]||{};return f(o)};
+ rows.push(['Spontaneous requests',days.map(d=>val(d,o=>has(o.b_req)?num(o.b_req):null)),'sum']);
+ rows.push(['Name response in session (of 10)',days.map(d=>val(d,o=>has(o.a_name_i)?num(o.a_name_i):null)),'avg']);
+ rows.push(['Name practice at home (of 5)',days.map(d=>val(d,o=>has(o.b_name)?num(o.b_name):null)),'avg']);
+ rows.push(['Turn-taking: longest run',days.map(d=>val(d,o=>has(o.b_turns)?num(o.b_turns):null)),'max']);
+ rows.push(['One-step directions (of 5)',days.map(d=>val(d,o=>has(o.b_dir)?num(o.b_dir):null)),'avg']);
+ rows.push(['Behaviour episodes (session + home)',days.map(d=>val(d,o=>has(o.a_beh_n)||has(o.b_beh_n)?num(o.a_beh_n)+num(o.b_beh_n):null)),'sum']);
+ rows.push(['Behaviour minutes',days.map(d=>val(d,o=>has(o.a_beh_m)||has(o.b_beh_m)?num(o.a_beh_m)+num(o.b_beh_m):null)),'sum']);
+ rows.push(['Sleep (hours)',days.map(d=>val(d,o=>{const m=sleepMins(o);return m===null?null:+(m/60).toFixed(1)})),'avg']);
+ rows.push(['Home practice minutes',days.map(d=>val(d,o=>{let t=0,any=false;for(let i=0;i<routines().length;i++){if(has(o[`b_r_${i}_min`]))any=true;t+=num(o[`b_r_${i}_min`])}return any?t:null})),'sum']);
+ rows.push(['Screen time minutes',days.map(d=>val(d,o=>has(o.b_screen)?num(o.b_screen):null)),'sum']);
+ trackers().forEach((tr,i)=>rows.push([tr.l+(tr.max?` (of ${tr.max})`:''),days.map(d=>val(d,o=>has(o['b_t_'+i])?num(o['b_t_'+i]):null)),tr.max?'avg':'sum']));
+ return rows.map(([l,v,agg])=>{const xs=v.filter(x=>x!==null);let t='–';if(xs.length){if(agg==='sum')t=xs.reduce((a,b)=>a+b,0);else if(agg==='max')t=Math.max(...xs);else t=+(xs.reduce((a,b)=>a+b,0)/xs.length).toFixed(1)}return{l,v,agg,t}});
+}
+function goalWeek(n,i){let opp=0,ind=0;weekDays(n).forEach(d=>{const o=state.days[d]||{};for(let r=0;r<goalRows();r++)if(o[`a_g_${r}_goal`]===String(i+1)){opp+=num(o[`a_g_${r}_opp`]);ind+=num(o[`a_g_${r}_ind`])}});return opp?`${ind}/${opp} (${Math.round(ind/opp*100)}%)`:'–'}
+function weekHTML(n,o,print){
+ const m=monthOfWeek(n),mp=getMonth(m),days=weekDays(n),calc=weekCalc(n);
+ const filled=days.filter(d=>dayStatus(d)!=='empty').length;
+ const head=`<section class="card"><div class="pagehead"><div><h2>Weekly report: Week ${n}</h2><div class="sub">${nice(days[0])} to ${nice(days[6])} · Month ${m} (${monthLabelOfWeek(n)}) · ${filled} of 7 daily reports started</div></div>
+ ${print?'':`<div class="row noprint">${n>1?`<a class="btn sm" href="#reports/week/${n-1}">◀ Week ${n-1}</a>`:''}${n<state.weekCount?`<a class="btn sm" href="#reports/week/${n+1}">Week ${n+1} ▶</a>`:''}
+ <button class="btn sm" data-act="print">🖨 Print summary</button><button class="btn sm" data-act="printweek" data-n="${n}">🖨 Print whole week (summary + 7 days)</button>
+ <button class="btn sm ${o._done?'':'ok'}" data-act="doneweek">${o._done?'Undo complete':'✓ Mark week complete'}</button></div>`}</div></section>`;
+ const focus=(mp?`<div class="focus"><b>Month ${m} focus: ${esc(mp.t)}.</b> ${esc(mp.f)}<br><b>This month’s measures:</b><ul>${mp.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${print?'':`<a class="noprint" href="#plan/month-${m}">✎ Edit Month ${m} plan</a>`}</div>`:'')
+  +card(`Week ${n} focus and targets`,`<p class="hint">Agree these with the trainer at the start of the week. They appear at the top of every daily page this week.</p>`+fields(o,[
+   {k:'wf_focus',l:'Focus this week',t:'area',w:'half',ph:mp&&mp.a[0]?'e.g. '+mp.a[0]:''},{k:'wf_targets',l:'Targets for this week',t:'area',w:'half',ph:mp&&mp.m[0]?'e.g. '+mp.m[0]:''}]),'both');
+ const DL=discs(),sessions=DL.map(dn=>days.filter(d=>(state.days[d]||{}).a_disc===dn).length);
+ const att=card('Attendance',table(o,'w_att',[{k:'plan',l:'Sessions planned',t:'num',w:80},{k:'att',l:'Sessions attended',t:'num',w:80},{k:'miss',l:'Missed (reason)',w:200}],DL.map((d,i)=>[d,`${sessions[i]} recorded in daily reports`]),{lab:'Discipline',info:['From daily reports']}),'both');
+ const grid=card('Weekly tracking grid',`<p class="hint">Calculated from the daily reports. Click a day to open it.</p><div class="tw"><table><thead><tr><th>Measure</th>${days.map(d=>`<th>${print?short(d):`<a class="dayhead" href="#reports/day/${d}">${short(d)}</a>`}</th>`).join('')}<th>Week</th></tr></thead><tbody>${calc.map(r=>`<tr><th>${r.l}</th>${r.v.map(x=>`<td class="calc">${x===null?'':x}</td>`).join('')}<td class="calc">${r.t}${r.t!=='–'?` <small>(${r.agg==='sum'?'total':r.agg==='max'?'best':'average'})</small>`:''}</td></tr>`).join('')}</tbody></table></div>`,'auto');
+ const goals=card('Goal progress',`<p class="hint">“From daily reports” adds up the goal rows in Part A for this week.</p>`+table(o,'w_g',[
+  {k:'base',l:'Baseline',w:90},{k:'week',l:'This week (x/y)',w:90},{k:'prompt',l:'Usual prompt',t:'sel',o:'prompt',w:120},{k:'trend',l:'Trend',t:'sel',o:'trend',w:100},
+  {k:'status',l:'Status',t:'sel',o:'status',w:110},{k:'gen',l:'With another person or place?',t:'sel',o:'ysn',w:90},{k:'dec',l:'Decision',t:'sel',o:'decision',w:140}],
+  goalAreas().map((a,i)=>[`${i+1}. ${a}`,goalWeek(n,i)]),{lab:'Goal',info:['From daily reports']}),'trainer');
+ const review=card('Trainer’s weekly review',fields(o,[
+  {k:'tr1',l:'What did Kashvi do independently this week?',t:'area'},{k:'tr2',l:'Which prompt can we reduce next?',t:'area'},
+  {k:'tr3',l:'Does the skill happen with another person or in another room?',t:'area'},{k:'tr4',l:'Is she comfortable and willing to take part?',t:'area'},
+  {k:'tr5',l:'What should we stop because it isn’t useful or causes distress?',t:'area'},{k:'tr6',l:'Behaviour pattern noticed (trigger and reason)',t:'area'},
+  {k:'tr7',l:'Parent’s technique: strengths and one thing to correct',t:'area',w:'wide'}]),'trainer');
+ const pn=card('Parent’s weekly notes',fields(o,[
+  {k:'pn1',l:'Best motivators this week',t:'area'},{k:'pn2',l:'New independent skill',t:'area'},{k:'pn3',l:'What triggered difficulty / what prevention helped',t:'area'},
+  {k:'pn4',l:'Health, sleep or medicine changes',t:'area'},{k:'pn5',l:'Other caregivers used the same method',t:'sel',o:'ysn'},{k:'pn6',l:'2-minute play video recorded (date)',t:'date'},
+  {k:'pn7',l:'Question for the therapist',t:'area',w:'wide'}]),'parent');
+ const plan=card('Plan for next week',table(o,'w_p',[
+  {k:'strat',l:'Home strategy (max 3)',w:160},{k:'cue',l:'Exact cue words',w:120},{k:'prompt',l:'Prompt level',t:'sel',o:'prompt',w:120},{k:'reward',l:'Reward',w:100},{k:'target',l:'Daily target',w:90},{k:'who',l:'Who practises',t:'sel',o:'who',w:120}],3,{num:1,lab:'#'})+fields(o,[
+  {k:'wc_goal',l:'Goal changes (maximum 1–2)',t:'area'},{k:'wc_doc',l:'Anything to report to the doctor',t:'area'},{k:'wc_next',l:'Next review date',t:'date'},{k:'wc_sign',l:'Trainer / parent signatures'}]),'both');
+ return head+focus+`<div data-part="w">`+att+grid+goals+review+pn+plan+`</div>`;
+}
+
+/* ---------- monthly review ---------- */
+function monthHTML(m,o){
+ const mp=getMonth(m),weeks=[];for(let n=1;n<=state.weekCount;n++)if(monthOfWeek(n)===m)weeks.push(n);
+ const sum=weeks.map(n=>{const c=weekCalc(n);return`<tr><th><a href="#reports/week/${n}">Week ${n}</a> <small>${range(n)}</small></th>${[0,1,3,5,8].map(i=>`<td class="calc">${c[i].t}</td>`).join('')}</tr>`}).join('');
+ return `<section class="card"><div class="pagehead"><div><h2>Month ${m} review${mp?': '+esc(mp.t):''}</h2><div class="sub">Fill in once a month with the lead clinician. Bring the weekly reports, the ABC log and two short videos.</div></div><div class="row noprint"><button class="btn sm" data-act="print">🖨 Print</button></div></div></section>
+ ${mp?`<div class="focus"><b>Planned measures for this month</b><ul>${mp.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="noprint" href="#plan/month-${m}">✎ Edit Month ${m} plan</a></div>`:''}
+ ${card('Weekly summary (automatic)',weeks.length?`<div class="tw"><table><thead><tr><th>Week</th><th>Requests (total)</th><th>Name in session (avg /10)</th><th>Longest turns</th><th>Behaviour episodes</th><th>Home practice min</th></tr></thead><tbody>${sum}</tbody></table></div>`:'<p class="hint">No weeks created for this month yet.</p>','auto')}
+ <div data-part="m">${card('Review details',fields(o,[{k:'m_date',l:'Date',t:'date'},{k:'m_clin',l:'Clinician'}]),'both')}
+ ${card('Goals',table(o,'m_g',[{k:'start',l:'Status at start of month',t:'sel',o:'status',w:120},{k:'now',l:'Status now',t:'sel',o:'status',w:120},{k:'dec',l:'Keep / change / mastered',t:'sel',o:'keep',w:110},{k:'next',l:'Next step',w:200}],goalAreas().map((a,i)=>`${i+1}. ${a}`),{lab:'Goal'}),'both')}
+ ${card('Decisions',fields(o,[{k:'m_p1',l:'Parent priority 1'},{k:'m_p2',l:'Parent priority 2'},{k:'m_p3',l:'Parent priority 3'},
+  {k:'m_tests',l:'Tests or results discussed',t:'area'},{k:'m_med',l:'Medicine review (started, changed, side effects)',t:'area'},{k:'m_goals',l:'Goals agreed for next month',t:'area'},
+  {k:'m_demo',l:'Home method demonstrated',t:'sel',o:'yn'},{k:'m_next',l:'Next review date',t:'date'}]),'both')}</div>`;
+}
+
+/* ---------- ABC log ---------- */
+function abcHTML(o){
+ return `<section class="card"><div class="pagehead"><div><h2>Behaviour (ABC) log</h2><div class="sub">Fill in after Kashvi is calm. A = what happened just before, B = exactly what she did, C = what adults did next.</div></div><div class="row noprint"><button class="btn sm" data-act="abcadd">+ Add 5 rows</button><button class="btn sm" data-act="print">🖨 Print</button></div></div></section>
+ <div class="tip"><b>Common reasons and what to try:</b> can’t ask for something → keep pictures available, teach “help” · task too hard → shorten it, first-then card, teach “break” · unexpected change → countdown or picture sequence · noise or crowding → quiet space · needs movement → movement before sitting tasks · pain, poor sleep, constipation → medical review.</div>
+ <div data-part="abc">${card('Log',table(o,'abc',[{k:'when',l:'Date / time',t:'text',ph:'e.g. 3 Dec, 6 pm',w:110},{k:'a',l:'A: just before',t:'area',w:160},{k:'b',l:'B: what she did (minutes)',t:'area',w:160},{k:'c',l:'C: what adults did next',t:'area',w:160},{k:'why',l:'Possible reason',t:'sel',o:['','Wanted an item','Wanted attention','Task too hard / avoid','Transition','Noise / sensory','Needs movement','Pain / tired / unwell','Not sure'],w:130},{k:'teach',l:'Skill to teach instead',w:130}],o._n||6,{num:1,lab:'#'}),'both')}</div>`;
+}
+
+/* ---------- setup ---------- */
+function setupHTML(o){
+ return `<section class="card"><h2>Goals, team and baseline</h2><div class="sub">Fill this once with the trainer at the first meeting, then update monthly. Goal names you write here appear in the daily reports.</div></section>
+ <div data-part="s">
+ ${card('Agreed goals',`<p class="hint"><b>Formula:</b> When [routine/cue], Kashvi will [observable response] in X of Y opportunities across two people or settings for two weeks in a row.<br><b>Example:</b> During snack, when a favourite food is visible but out of reach, Kashvi will request it on her own using a word, point, sign or picture in 4 of 5 opportunities with either parent for two weeks in a row.</p>`+table(o,'sg',[{k:'goal',l:'Goal (using the formula)',t:'area',w:220},{k:'cue',l:'Exact cue words',w:110},{k:'resp',l:'Accepted response',w:110},{k:'reward',l:'Reward',w:90},{k:'base',l:'Baseline',w:90},{k:'review',l:'Review date',t:'date'}],goalAreas().map((a,i)=>`${i+1}. ${a}`),{lab:'Area'}),'both')}
+ ${card('First 6 messages to teach (AAC)',table(o,'aac',[{k:'form',l:'Form agreed',t:'sel',o:'form'},{k:'where',l:'Where the card is kept',w:200}],AAC,{lab:'Message'}),'both')}
+ ${card('Care team contacts',table(o,'team',[{k:'name',l:'Name',w:220},{k:'phone',l:'Phone',w:140},{k:'days',l:'Session days and time',w:150}],TEAM,{lab:'Role'}),'both')}
+ ${card('Points to verify in week 1',`<p class="hint">The source documents don’t agree on these. The trainer observes and records a fresh baseline.</p>`+table(o,'ver',[{k:'base',l:'Baseline seen by trainer',t:'area',w:200},{k:'date',l:'Date',t:'date'}],VERIFY,{lab:'Point',info:['What the documents say']}),'trainer')}
+ ${card('Nine unanswered questions',table(o,'nine',[{k:'ans',l:'Answer',t:'sel',oRow:i=>NINE[i][1],w:120},{k:'by',l:'Observed by and date',w:180}],NINE.map(x=>x[0]),{lab:'Skill'}),'both')}
+ ${card('Medical and assessment actions',table(o,'med',[{k:'st',l:'Status',t:'sel',o:'medstat',w:100},{k:'date',l:'Date',t:'date'},{k:'res',l:'Result / note',w:180}],MEDICAL.map(r=>[r[0],r[1],r[2]]),{lab:'Action',info:['Who','What to ask for']})+`<p class="hint"><b>Medicine safety:</b> confirm medicine names and doses with the clinic or pharmacist. Tell the trainer the start date of any medicine.</p>`,'parent')}
+ </div>`;
+}
+
+/* ---------- learn ---------- */
+let learnFilter='All';
+function learnHTML(){
+ const w=state.watch,cats=['All','Getting started','Play & engagement','Communication','Pictures & AAC','Transitions','Behaviour','Sleep','Hindi'];
+ const vs=VIDEOS.filter(v=>learnFilter==='All'||v.c===learnFilter);
+ const done=VIDEOS.filter(v=>w['w_'+v.id]).length,disc=VIDEOS.filter(v=>w['d_'+v.id]).length;
+ const rc=['Free courses','Reading','India','Research'];
+ return `<section class="card"><div class="pagehead"><div><h2>Parent videos and resources</h2><div class="sub">Every link opens the original site in a new tab. Watch one video, practise it for a week, then ask the trainer to watch you try it.</div></div>
+ <div class="kpis" style="min-width:300px;grid-template-columns:1fr 1fr"><div class="kpi"><b>${done}/${VIDEOS.length}</b><span>videos watched</span></div><div class="kpi"><b>${disc}</b><span>discussed with trainer</span></div></div></div></section>
+ <div class="tip"><b>Using videos safely:</b> prefer WHO, NHS, AIIMS, hospital or university channels · one topic at a time · don’t copy restraint, forced eye contact, rapid spinning, painful touch or unprescribed supplements · a video can’t replace assessment by Kashvi’s clinicians.</div>
+ <h3>Parent videos by topic</h3>
+ <div class="chips">${cats.map(c=>`<button class="chip ${c===learnFilter?'on':''}" data-act="filter" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="vgrid" data-part="watch">${vs.map(v=>{const url='https://www.youtube.com/watch?v='+v.id;return `<div class="vcard ${w['w_'+v.id]?'watched':''}">
+  <a class="thumb" href="${url}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.remove()"><span class="play">▶</span>${v.hi?'<span class="lang">Hindi</span>':''}</a>
+  <div class="body"><div class="t"><a href="${url}" target="_blank" rel="noopener" class="ext">${esc(v.t)}</a></div><div class="src">${esc(v.s)} · ${esc(v.c)} · Month ${v.m.join(', ')}</div>
+  <div class="use"><b>Practise:</b> ${esc(v.u)}</div>
+  <div class="checks"><label>${inp(w,'w_'+v.id,{t:'chk'})} Watched</label><label>${inp(w,'d_'+v.id,{t:'chk'})} Discussed with trainer</label></div></div></div>`}).join('')}</div>
+ ${rc.map(c=>`<h3 style="margin-top:22px">${c}</h3><div class="rlist">${RES.filter(r=>r.c===c).map(r=>`<a class="ritem" href="${esc(r.u)}" target="_blank" rel="noopener"><b class="ext">${esc(r.t)}</b><small>${esc(r.s)}</small><p>${esc(r.d)}</p></a>`).join('')}</div>`).join('')}`;
+}
+
+/* ---------- home ---------- */
+function bars(vals,labels,color,max){
+ const W=560,H=150,p=24,bw=(W-p*2)/Math.max(vals.length,1);max=max||Math.max(1,...vals.map(v=>v||0));
+ return `<svg class="chart" viewBox="0 0 ${W} ${H+28}">${vals.map((v,i)=>{const h=v?Math.max(2,(v/max)*H):0,x=p+i*bw+3;return `<rect x="${x}" y="${H-h+8}" width="${Math.max(4,bw-6)}" height="${h}" rx="3" fill="${color}"><title>${labels[i]}: ${v??'no data'}</title></rect>${v?`<text x="${x+(bw-6)/2}" y="${H-h+4}" font-size="11" text-anchor="middle" fill="#334155">${v}</text>`:''}<text x="${x+(bw-6)/2}" y="${H+22}" font-size="11" text-anchor="middle" fill="#64748b">${labels[i]}</text>`}).join('')}<line x1="${p}" x2="${W-p}" y1="${H+8}" y2="${H+8}" stroke="#cbd5e1"/></svg>`;
+}
+function homeHTML(){
+ const t=todayStr(),tw=weekOf(t),m=tw>=1?monthOfWeek(tw):1,mp=getMonth(m);
+ const ws=Array.from({length:state.weekCount},(_,i)=>i+1),calcs=ws.map(weekCalc);
+ const pending=MEDICAL.filter((_,i)=>state.setup[`med_${i}_st`]!=='Done').length;
+ const goalsSet=goalAreas().filter((_,i)=>has(state.setup[`sg_${i}_goal`])).length;
+ const recs=VIDEOS.filter(v=>v.m.includes(Math.min(m,6))&&!state.watch['w_'+v.id]).slice(0,3);
+ const thisWeek=tw>=1&&tw<=state.weekCount?weekDays(tw):[];
+ return `<section class="card"><div class="pagehead"><div><h2>Welcome</h2><div class="sub">Today is ${fmt(t,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${tw>=1?` · Week ${tw} · Month ${m}`:''}</div></div>
+ <div class="row"><button class="btn pri" data-act="today">📝 Open today’s report</button>${tw>=1?`<a class="btn" href="#reports/week/${tw}">This week’s summary</a>`:''}</div></div></section>
+ <div class="kpis" style="margin-bottom:12px">
+  <div class="kpi"><b>${state.weekCount}</b><span>weeks created</span></div>
+  <div class="kpi"><b>${Object.keys(state.days).filter(d=>dayStatus(d)!=='empty').length}</b><span>daily reports started</span></div>
+  <div class="kpi"><b>${goalsSet}/${goalAreas().length}</b><span>goals written (<a href="#setup">set up</a>)</span></div>
+  <div class="kpi"><b>${pending}</b><span>medical actions not done</span></div>
+  <div class="kpi"><b>${VIDEOS.filter(v=>state.watch['w_'+v.id]).length}/${VIDEOS.length}</b><span>videos watched</span></div></div>
+ ${thisWeek.length?card('This week',`<div class="row">${thisWeek.map(d=>`<a class="btn sm" href="#reports/day/${d}"><span class="dot ${dayStatus(d)}" style="display:inline-block;vertical-align:middle"></span> ${short(d)}</a>`).join('')}<a class="btn sm" href="#reports/week/${tw}"><span class="dot ${weekStatus(tw)}" style="display:inline-block;vertical-align:middle"></span> Weekly report</a></div><p class="hint">○ empty · <span style="color:var(--amber)">●</span> started · <span style="color:var(--green)">●</span> marked complete</p>`):''}
+ ${mp?`<div class="focus"><b>Month ${m} focus: ${esc(mp.t)}</b><br>${esc(mp.f)}<ul>${mp.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a href="#plan/month-${m}">✎ Edit month goals and activities</a></div>`:''}
+ ${recs.length?card('Suggested videos for this month',`<div class="rlist">${recs.map(v=>`<a class="ritem" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}"><b class="ext">▶ ${esc(v.t)}</b><small>${esc(v.s)}</small><p>${esc(v.u)}</p></a>`).join('')}</div><p class="hint"><a href="#learn">See all videos and resources</a></p>`):''}
+ ${card('Progress across weeks',ws.length?`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div><b>Spontaneous requests per week</b>${bars(calcs.map(c=>c[0].t==='–'?null:c[0].t),ws.map(n=>'W'+n),'#2563eb')}</div><div><b>Name response in session (average of 10)</b>${bars(calcs.map(c=>c[1].t==='–'?null:c[1].t),ws.map(n=>'W'+n),'#7c3aed',10)}</div><div><b>Behaviour episodes per week</b>${bars(calcs.map(c=>c[5].t==='–'?null:c[5].t),ws.map(n=>'W'+n),'#dc2626')}</div><div><b>Home practice minutes per week</b>${bars(calcs.map(c=>c[8].t==='–'?null:c[8].t),ws.map(n=>'W'+n),'#16a34a')}</div></div>`:'<p class="hint">No data yet.</p>')}
+ ${card('How to use this file',`<ol class="steps"><li><b>First meeting:</b> open <a href="#setup">Goals &amp; team</a> with the trainer and write 3–5 goals, exact cue words and contacts.</li><li><b>Make it yours:</b> use <a href="#plan">✎ Edit plan</a> to change month goals, activities, targets, goal names, daily routines and extra things to track. Each week report has its own focus and targets, and each day has a “Today’s focus” box. The guide text can be edited too.</li><li><b>Programme start:</b> check the start date below, then create weeks. Every week has 7 daily pages, a weekly summary, and each month has a review page.</li><li><b>Each session:</b> the trainer fills Part A of the day’s report (blue). Before leaving, ask for the home plan.</li><li><b>Each evening:</b> a parent fills Part B (green), about 5 minutes.</li><li><b>End of week:</b> open the weekly report together. The tracking grid fills itself from the daily pages.</li><li><b>Every week:</b> go to <a href="#data">Save &amp; print</a> and download a backup. Entries are saved only in this browser on this device.</li></ol>
+  <div class="row noprint" style="margin-top:10px"><label class="fld" style="max-width:230px"><span>Programme start (Monday of week 1)</span><input type="date" id="startDate" value="${state.start}"></label>
+  <button class="btn" data-act="setstart">Update start date</button><button class="btn" data-act="addweek">+ Add next week</button><button class="btn pri" data-act="allweeks">Create all weeks to end of plan</button></div>
+  <p class="hint">Changing the start date regroups the weeks. Daily entries stay attached to their calendar dates.</p>`)}
+ <div class="tip"><b>Urgent help:</b> seek urgent medical help for injury, breathing difficulty, suspected poisoning, loss of consciousness, a first or prolonged seizure, severe dehydration, sudden loss of skills, or behaviour that can’t be kept safe.</div>`;
+}
+
+/* ---------- plan editor ---------- */
+function planView(){
+ const v={monthCount:monthCount(),goalCount:goalAreas().length,goalRows:goalRows(),rt:ROUTINES.join('\n'),disc:DISC.join('\n'),trk:''};
+ for(let m=1;m<=monthCount();m++){const d=MONTHS[m]||{t:'Month '+m,f:'',a:[],m:[]},k='m_'+m+'_';v[k+'t']=d.t;v[k+'f']=d.f;v[k+'a']=d.a.join('\n');v[k+'m']=d.m.join('\n')}
+ for(let i=0;i<10;i++)v['goal_'+i]=GOAL_AREAS[i]||'Goal '+(i+1);
+ return Object.assign(v,P());
+}
+function planHTML(o){
+ const months=Array.from({length:monthCount()},(_,i)=>i+1);
+ const reset=p=>`<button class="btn sm noprint" data-act="resetplan" data-p="${p}" style="margin-left:auto">↺ Reset to guide</button>`;
+ return `<section class="card"><div class="pagehead"><div><h2>Edit plan: month goals, weekly and daily content</h2><div class="sub">Change anything here to match what the trainer agrees. Changes save automatically and appear on every report page. “Reset to guide” brings back the original text.</div></div>
+ <div class="row noprint">${months.map(m=>`<a class="btn sm" href="#plan/month-${m}">Month ${m}</a>`).join('')}<a class="btn sm" href="#plan/goals">Goals</a><a class="btn sm" href="#plan/daily">Daily content</a><a class="btn sm" href="#plan/trackers">Extra trackers</a><a class="btn sm" href="#guide">Guide text</a></div></div></section>
+ <div class="tip"><b>Good practice:</b> change only 1–2 goals at a time, and write activities and targets the way the trainer says them, so everyone uses the same words. Each week’s own focus and targets are edited at the top of that week’s report. Each day has a “Today’s focus” box.</div>
+ ${card('Length of the plan',fields(o,[{k:'monthCount',l:'Number of months in the plan',t:'num',max:24}])+`<p class="hint">Add months to continue after month 6. New months start empty for you to fill in.</p>`,'both')}
+ ${months.map(m=>`<section class="card part both" id="month-${m}"><h3>Month ${m}: month goals and activities <span class="badge b-both">Trainer + parent</span>${reset(`m_${m}_`)}</h3>${fields(o,[
+  {k:`m_${m}_t`,l:'Title',w:'wide'},{k:`m_${m}_f`,l:'Main focus',t:'area',w:'wide'},
+  {k:`m_${m}_a`,l:'Home activities (one per line)',t:'area',rows:5,w:'half'},{k:`m_${m}_m`,l:'Measures / targets for the month (one per line)',t:'area',rows:5,w:'half'}])}</section>`).join('')}
+ <section class="card part both" id="goals"><h3>Goals <span class="badge b-both">Trainer + parent</span>${reset('goal')}</h3>${fields(o,[
+  {k:'goalCount',l:'Number of goals (1–10)',t:'num',max:10},{k:'goalRows',l:'Goal rows on each daily report (1–10)',t:'num',max:10}])}
+  <p class="hint">Goal names appear in the daily goal dropdown, the weekly goal table and the month review. Write the full goal wording in <a href="#setup">Goals &amp; team</a>.</p>
+  ${fields(o,goalAreas().map((_,i)=>({k:'goal_'+i,l:`Goal ${i+1} name`})))}</section>
+ <section class="card part both" id="daily"><h3>Daily content <span class="badge b-both">Trainer + parent</span>${reset('rt')}${reset('disc').replace('↺ Reset to guide','↺ Reset disciplines')}</h3>${fields(o,[
+  {k:'rt',l:'Daily routines for home practice (one per line)',t:'area',rows:8,w:'half'},{k:'disc',l:'Therapy disciplines (one per line)',t:'area',rows:8,w:'half'}])}
+  <p class="hint">Daily entries are stored by line position. If you rename a routine, earlier days keep their numbers under the new name, so add new routines at the end rather than in the middle.</p></section>
+ <section class="card part both" id="trackers"><h3>Extra things to track every day <span class="badge b-both">Trainer + parent</span>${reset('trk')}</h3>${fields(o,[
+  {k:'trk',l:'One per line. Add “| number” for a score out of that number.',t:'area',rows:5,w:'wide',ph:'Uses “more” sign or word\nWaves bye-bye | 5\nSits for a book (minutes)'}])}
+  <p class="hint">Each line becomes a number box in the daily Part B and a row in the weekly tracking grid.</p></section>`;
+}
+
+/* ---------- guide ---------- */
+let guideEdit=false;
+function guideHTML(){
+ const src=state.guideHtml||GUIDE;
+ const tmp=document.createElement('div');tmp.innerHTML=src;
+ const toc=[...tmp.querySelectorAll('h1,h2')].map(h=>h.id?`<a href="#guide/${h.id}" style="${h.tagName==='H1'?'font-weight:800;margin-top:6px':''}">${esc(h.textContent)}</a>`:'').join('');
+ return `<div class="guide"><aside class="side toc noprint">
+  <button class="btn block ${guideEdit?'ok':'pri'}" data-act="guideedit">${guideEdit?'✓ Finish editing':'✎ Edit guide text'}</button>
+  ${state.guideHtml?'<button class="btn block warn" data-act="guidereset">↺ Restore original guide</button>':''}${toc}</aside>
+  <article class="guide-body" ${guideEdit?'contenteditable="true" spellcheck="true" style="outline:3px dashed #93c5fd"':''}>${guideEdit?'<p class="tip" contenteditable="false">Editing: click anywhere and type. Changes save automatically. Links still open in a new tab when you finish editing.</p>':''}${src}</article></div>`;
+}
+
+/* ---------- data ---------- */
+function dataHTML(){
+ return `<section class="card"><h2>Save, back up and print</h2><div class="sub">Entries save automatically in this browser on this device. Use a backup to move data to another phone or computer, or to send it to the trainer.</div></section>
+ ${card('Back up and share (no installation needed)',`<div class="row"><button class="btn pri" data-act="export">⬇ Download backup file (.json)</button><button class="btn" data-act="savehtml">⬇ Save this file with all entries (.html)</button>
+  <label class="btn">⬆ Restore from backup<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+  <p class="hint">The .html copy opens on any device with all entries inside. Share it with the trainer by WhatsApp or email, and ask them to send back their saved copy. The newest saved copy is used when you open it.</p>`)}
+ ${card('Print',`<div class="row"><a class="btn" href="#reports">Open a day or week, then use its 🖨 button</a>${state.weekCount?`<button class="btn" data-act="printweek" data-n="${Math.min(Math.max(weekOf(todayStr()),1),state.weekCount)}">🖨 Print current week (summary + 7 days)</button>`:''}</div><p class="hint">In the print window, choose “Save as PDF” to make a PDF.</p>`)}
+ ${card('Reset',`<button class="btn warn" data-act="reset">Delete all entries in this browser</button><p class="hint">Download a backup first. This can’t be undone.</p>`)}`;
+}
+
+/* ---------- reports layout ---------- */
+function sidebar(sel){
+ const groups={};for(let n=1;n<=state.weekCount;n++){const m=monthOfWeek(n);(groups[m]=groups[m]||[]).push(n)}
+ const selWeek=sel.type==='day'?weekOf(sel.id):sel.type==='week'?+sel.id:0;
+ let h=`<button class="btn pri block" data-act="today">📝 Open today’s report</button><button class="btn block" data-act="addweek">+ Add next week</button><button class="btn block" data-act="allweeks">Create all weeks to end of plan</button>
+ <a href="#reports/abc" class="${sel.type==='abc'?'sel':''}" style="margin-top:6px">⚠ Behaviour (ABC) log</a><a href="#setup">🎯 Goals &amp; team</a>`;
+ for(const m of Object.keys(groups).map(Number).sort((a,b)=>a-b)){
+  h+=`<div class="mhead">Month ${m} · ${monthLabelOfWeek(groups[m][0])}</div><div class="mfocus">${getMonth(m)?esc(getMonth(m).t):'After the planned months'}</div>`;
+  for(const n of groups[m]){
+   h+=`<details ${n===selWeek?'open':''}><summary><span class="dot ${weekStatus(n)}"></span>Week ${n} · ${range(n)}</summary>
+   <a href="#reports/week/${n}" class="${sel.type==='week'&&+sel.id===n?'sel':''}"><span class="dot ${state.weeks[n]&&state.weeks[n]._done?'done':''}"></span><b>Weekly report</b></a>
+   ${weekDays(n).map(d=>`<a href="#reports/day/${d}" class="${sel.type==='day'&&sel.id===d?'sel':''}"><span class="dot ${dayStatus(d)}"></span>${short(d)}${d===todayStr()?' <b>(today)</b>':''}</a>`).join('')}</details>`;
+  }
+  h+=`<a href="#reports/month/${m}" class="${sel.type==='month'&&+sel.id===m?'sel':''}">📋 Month ${m} review</a>`;
+ }
+ return h;
+}
+function renderReports(type,id){
+ if(!type){const t=todayStr(),w=weekOf(t);if(w>=1&&w<=state.weekCount){type='day';id=t}else{type='week';id='1'}}
+ route.type=type;route.id=id;
+ let body;
+ if(type==='day'){const w=weekOf(id);if(w<1){body=`<div class="card emptymsg">This date is before the programme start (${nice(state.start)}). Change the start date on the Home page.</div>`;cur={}}else{ensureWeek(w);cur=state.days[id]||(state.days[id]={});body=dayHTML(id,cur)}}
+ else if(type==='week'){const n=Math.max(1,+id||1);ensureWeek(n);cur=state.weeks[n]||(state.weeks[n]={});body=weekHTML(n,cur)}
+ else if(type==='month'){const m=+id||1;cur=state.months[m]||(state.months[m]={});body=monthHTML(m,cur)}
+ else if(type==='abc'){cur=state.abc;body=abcHTML(cur)}
+ $('#main').innerHTML=`<div class="layout"><aside class="side noprint">${sidebar({type,id})}</aside><div id="view">${body}</div></div>`;
+ const s=$('#main .side a.sel');if(s)s.scrollIntoView({block:'nearest'});
+}
+
+/* ---------- router ---------- */
+let route={view:'home',type:'',id:''};
+function render(){
+ const h=decodeURIComponent(location.hash.slice(1))||'home';const[view,a,b]=h.split('/');route={view,type:a,id:b};
+ document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.view===view));
+ if(view==='reports')renderReports(a,b);
+ else if(view==='setup'){cur=state.setup;$('#main').innerHTML=setupHTML(cur)}
+ else if(view==='plan'){cur=P();$('#main').innerHTML=planHTML(planView());if(a){const t=document.getElementById(a);if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),0)}}
+ else if(view==='learn'){cur=state.watch;$('#main').innerHTML=learnHTML()}
+ else if(view==='guide'){cur={};$('#main').innerHTML=guideHTML();if(a){const t=document.getElementById(a);if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),0)}else scrollTo(0,0)}
+ else if(view==='data'){cur={};$('#main').innerHTML=dataHTML()}
+ else{cur={};$('#main').innerHTML=homeHTML()}
+ if(!((view==='guide'||view==='plan')&&a))scrollTo(0,0);
+ refreshCalc($('#main'));autoGrow($('#main'));
+}
+window.addEventListener('hashchange',render);
+
+/* ---------- events ---------- */
+const RERENDER=['monthCount','goalCount','goalRows'];
+function onInput(e){
+ const el=e.target;
+ const g=el.closest&&el.closest('.guide-body');
+ if(g&&g.isContentEditable){const c=g.cloneNode(true);const tip=c.querySelector('p.tip[contenteditable]');if(tip)tip.remove();state.guideHtml=c.innerHTML;save();return}
+ if(!el.dataset||!el.dataset.k||!cur)return;
+ cur[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;
+ if(el.tagName==='SELECT')el.classList.toggle('filled',has(el.value));
+ if(el.tagName==='TEXTAREA')autoGrow(el.parentNode);
+ save();refreshCalc($('#main'));
+ if(route.view==='reports'){const side=$('#main .side');if(side){const st=side.scrollTop;side.innerHTML=sidebar({type:route.type||'day',id:route.id||todayStr()});side.scrollTop=st}}
+ if(route.view==='learn'&&el.type==='checkbox'){el.closest('.vcard')&&el.closest('.vcard').classList.toggle('watched',!!cur['w_'+el.dataset.k.slice(2)])}
+}
+document.addEventListener('input',onInput);
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onInput(e);if(route.view==='plan'&&RERENDER.includes(e.target.dataset&&e.target.dataset.k)){const y=scrollY;render();scrollTo(0,y)}if(e.target.id==='importFile')importFile(e.target.files[0])});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+ if(act==='today'){const t=todayStr(),w=weekOf(t);if(w<1){alert('Today is before the programme start date. Change it on the Home page.');return}ensureWeek(w);location.hash='#reports/day/'+t;if(route.view==='reports'&&route.id===t)render()}
+ else if(act==='addweek'){state.weekCount++;save();location.hash='#reports/week/'+state.weekCount;render()}
+ else if(act==='allweeks'){const n=weeksUntilPlanEnd();if(n>state.weekCount){state.weekCount=n;save()}flash(`✓ ${state.weekCount} weeks ready`);render()}
+ else if(act==='setstart'){const v=$('#startDate').value;if(!v)return;const mon=mondayOf(v);if(mon!==v)alert('Weeks start on Monday, so the start was set to '+nice(mon)+'.');state.start=mon;save();render()}
+ else if(act==='doneday'||act==='doneweek'){cur._done=!cur._done;save();render()}
+ else if(act==='copyplan'){const d=route.id;let p=null;for(let i=1;i<=30&&!p;i++){const o=state.days[addDays(d,-i)];if(o&&Object.keys(o).some(k=>k.startsWith('a_hp_')&&has(o[k])))p=o}if(!p){alert('No earlier home plan found in the last 30 days.');return}Object.keys(p).filter(k=>k.startsWith('a_hp_')).forEach(k=>cur[k]=p[k]);save();render();flash('✓ Home plan copied')}
+ else if(act==='abcadd'){cur._n=(cur._n||6)+5;save();render()}
+ else if(act==='filter'){learnFilter=b.dataset.c;render()}
+ else if(act==='resetplan'){const pre=b.dataset.p,p=P();if(!confirm('Bring back the original guide text for this section?'))return;Object.keys(p).filter(k=>k.startsWith(pre)&&!(pre==='goal'&&k==='goalRows')).forEach(k=>delete p[k]);save();const y=scrollY;render();scrollTo(0,y);flash('✓ Reset')}
+ else if(act==='guideedit'){guideEdit=!guideEdit;render()}
+ else if(act==='guidereset'){if(confirm('Restore the original guide text? Your edits to the guide will be lost.')){delete state.guideHtml;guideEdit=false;save();render()}}
+ else if(act==='print'){window.print()}
+ else if(act==='printweek'){printWeek(+b.dataset.n)}
+ else if(act==='export'){download(`Kashvi_backup_${todayStr()}.json`,JSON.stringify(state,null,1),'application/json')}
+ else if(act==='savehtml'){saveHtml()}
+ else if(act==='reset'){if(confirm('Delete ALL entries in this browser? Download a backup first.')){state=defaultState();localStorage.removeItem(KEY);save();location.hash='#home';render()}}
+});
+function printWeek(n){
+ const pa=$('#printArea');
+ pa.innerHTML=weekHTML(n,state.weeks[n]||{},true)+weekDays(n).map(d=>`<div class="pbreak">${dayHTML(d,state.days[d]||{},true)}</div>`).join('');
+ pa.querySelectorAll('details').forEach(d=>d.open=true);
+ document.body.classList.add('printing');autoGrow(pa);
+ setTimeout(()=>{window.print();document.body.classList.remove('printing');pa.innerHTML=''},50);
+}
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>d.open=true);autoGrow(document.body)});
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function saveHtml(){
+ state.savedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(state));
+ const c=document.documentElement.cloneNode(true);
+ c.querySelector('#main').innerHTML='';c.querySelector('#printArea').innerHTML='';c.querySelector('#status').textContent='';c.querySelector('body').className='';
+ c.querySelector('#seed').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
+ download(`Kashvi_Guide_and_Reports_${todayStr()}.html`,'<!doctype html>\n'+c.outerHTML,'text/html');
+}
+function importFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(s.v!==2)throw 0;if(!confirm('Replace all entries in this browser with the backup from '+(s.savedAt?new Date(s.savedAt).toLocaleString():'unknown date')+'?'))return;state=s;save();location.hash='#home';render();flash('✓ Backup restored')}catch(e){alert('This file is not a valid Kashvi backup.')}};r.readAsText(f)}
+
+render();
+</script>
+</body>
+</html>
